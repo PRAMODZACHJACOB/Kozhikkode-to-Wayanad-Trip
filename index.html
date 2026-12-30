@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wayanad 1-Day Trip &amp; Kozhikode NYE 2027 Plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    #wayanad-map {
+      height: 380px;
+      width: 100%;
+      z-index: 1;
+    }
+    @media (min-width: 768px) {
+      #wayanad-map {
+        height: 480px;
+      }
+    }
+    .custom-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 11px;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .custom-pin:hover {
+      transform: scale(1.15);
+    }
+    .pin-start { background-color: #334155; }
+    .pin-part1 { background-color: #059669; }
+    .pin-part2 { background-color: #0f766e; }
+    .pin-night { background-color: #4f46e5; }
+    .pin-visited { background-color: #d97706; }
+    .leaflet-popup-content-wrapper {
+      border-radius: 14px;
+      padding: 0;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+    }
+    .leaflet-popup-content {
+      margin: 0;
+      width: 240px !important;
+    }
+    .card-img-wrap {
+      background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+    }
+    .card-img-wrap-night {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2 font-bold text-slate-900 tracking-tight shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-emerald-700 text-white flex items-center justify-center text-base shadow-sm">🌿</span>
+        <span class="text-base sm:text-lg">Wayanad + Calicut NYE</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600">
+        <a href="#map-section" class="hover:text-emerald-700 transition-colors">Map</a>
+        <a href="#attractions-section" class="hover:text-emerald-700 transition-colors">Attractions</a>
+        <a href="#plan-section" class="hover:text-emerald-700 transition-colors">1-Day Plan</a>
+        <a href="#nye-section" class="hover:text-indigo-700 transition-colors font-semibold text-indigo-600">NYE Events</a>
+        <a href="#note-section" class="hover:text-emerald-700 transition-colors">Notes</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span id="visited-counter">0 / 19 visited</span>
+        </div>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 py-3 space-y-1">
+      <a href="#map-section" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Interactive Map</a>
+      <a href="#attractions-section" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Attractions (19)</a>
+      <a href="#plan-section" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">1-Day Travel Plan</a>
+      <a href="#nye-section" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-semibold text-indigo-700 hover:bg-indigo-50">🎉 Kozhikode NYE Events</a>
+      <a href="#note-section" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Travel Note</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden bg-emerald-950 text-white">
+    <img
+      src="https://4restholidays.com/images/wayanad/banasura-sagar.webp"
+      data-fallback="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkxKS1tHASzA8wS2y-d6aId87pDwpzuYCIz2HUNi2mln3lkraB64xollOk&s=10"
+      alt="Misty hills and reservoir of Wayanad, Kerala"
+      referrerpolicy="no-referrer"
+      class="hero-bg-img absolute inset-0 w-full h-full object-cover opacity-35"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-emerald-950/75 via-emerald-950/65 to-slate-950/90"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <div class="max-w-2xl">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-emerald-100 text-xs font-semibold tracking-wide uppercase mb-4">
+          <span>🚗 1-Day Trip • Thu, Dec 31, 2026</span>
+          <span>•</span>
+          <span>Kozhikode ⇄ Wayanad</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          Wayanad Day Trip &amp; Kozhikode New Year's Eve
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-emerald-100/90 leading-relaxed">
+          Explore Wayanad's ghat bends, misty viewpoints, lakes, and dams tomorrow by day—then drive back to Kozhikode by evening for night attractions and 2027 New Year celebrations.
+        </p>
+
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="#plan-section" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-semibold text-sm shadow-lg shadow-emerald-950/30 transition-colors">
+            <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+            1-Day Schedule
+          </a>
+          <a href="#nye-section" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-semibold text-sm shadow-lg shadow-indigo-950/30 transition-colors">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            Kozhikode NYE Events
+          </a>
+          <a href="#map-section" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm backdrop-blur-sm transition-colors">
+            <i data-lucide="map-pin" class="w-4 h-4"></i>
+            Route Map
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Stats Strip -->
+      <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl">
+        <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-4 py-3">
+          <div class="text-xl sm:text-2xl font-bold">1 Day</div>
+          <div class="text-xs text-emerald-200">Dec 31 Return Trip</div>
+        </div>
+        <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-4 py-3">
+          <div class="text-xl sm:text-2xl font-bold">15</div>
+          <div class="text-xs text-emerald-200">Wayanad Stops</div>
+        </div>
+        <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-4 py-3">
+          <div class="text-xl sm:text-2xl font-bold">4</div>
+          <div class="text-xs text-indigo-200">Kozhikode Night Spots</div>
+        </div>
+        <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-4 py-3">
+          <div class="text-xl sm:text-2xl font-bold">5+</div>
+          <div class="text-xs text-amber-200">NYE 2027 Events</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-14">
+
+    <!-- Interactive Map Section -->
+    <section id="map-section" class="scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Interactive Route &amp; Pins</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Wayanad &amp; Kozhikode Map</h2>
+          <p class="text-sm text-slate-600 mt-1">Tap any pin to preview the attraction and open turn-by-turn directions in Google Maps.</p>
+        </div>
+
+        <!-- Map Basemap Toggle -->
+        <div class="inline-flex rounded-xl bg-slate-200/80 p-1 self-start sm:self-auto">
+          <button type="button" data-basemap="topo" class="basemap-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all">
+            Topo Map
+          </button>
+          <button type="button" data-basemap="satellite" class="basemap-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            Satellite
+          </button>
+        </div>
+      </div>
+
+      <!-- Map Layer Filters -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div class="flex flex-wrap gap-2" id="map-layer-filters">
+          <button type="button" data-layer="all" class="map-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-700 text-white shadow-sm transition-colors">
+            All Locations (20)
+          </button>
+          <button type="button" data-layer="part1" class="map-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-emerald-50 transition-colors">
+            Part 1: On the Way (5)
+          </button>
+          <button type="button" data-layer="part2" class="map-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-emerald-50 transition-colors">
+            Part 2: Wayanad (10)
+          </button>
+          <button type="button" data-layer="night" class="map-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-indigo-50 transition-colors">
+            🌙 Kozhikode Night (4)
+          </button>
+          <button type="button" data-layer="itinerary" class="map-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-emerald-50 transition-colors">
+            1-Day Return Route
+          </button>
+        </div>
+
+        <button type="button" id="reset-map-btn" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-900">
+          <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+          Fit All Pins
+        </button>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-white">
+        <div id="wayanad-map"></div>
+        <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-600">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-700 inline-block"></span> Start / Return: Kozhikode</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-600 inline-block"></span> Part 1: On the Way</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-teal-700 inline-block"></span> Part 2: Wayanad</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-indigo-600 inline-block"></span> Kozhikode Night &amp; NYE</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-600 inline-block"></span> Visited</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Attractions Section -->
+    <section id="attractions-section" class="scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Day &amp; Night Sightseeing</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Locations &amp; Attractions</h2>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search waterfalls, beach, lights..."
+            class="w-full pl-10 pr-4 py-2 rounded-xl bg-white border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500"
+          />
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap gap-2 mb-6" id="card-filters">
+        <button type="button" data-filter="all" class="card-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-700 text-white shadow-sm transition-colors">
+          All (19)
+        </button>
+        <button type="button" data-filter="part1" class="card-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-emerald-50 transition-colors">
+          📍 Part 1: On the Way (5)
+        </button>
+        <button type="button" data-filter="part2" class="card-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-emerald-50 transition-colors">
+          🏞️ Part 2: Wayanad (10)
+        </button>
+        <button type="button" data-filter="night" class="card-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-indigo-50 transition-colors">
+          🌙 Kozhikode Night (4)
+        </button>
+        <button type="button" data-filter="visited" class="card-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-amber-50 transition-colors">
+          ✓ Visited (<span id="visited-tab-count">0</span>)
+        </button>
+      </div>
+
+      <!-- Dynamic Attractions Grid -->
+      <div id="attractions-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="empty-state" class="hidden text-center py-12 px-4 rounded-2xl bg-white border border-slate-200">
+        <p class="text-slate-600 text-sm font-medium">No attractions match your current filter.</p>
+        <button type="button" id="clear-filters-btn" class="mt-3 px-4 py-2 rounded-lg bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 transition-colors">
+          Show All Attractions
+        </button>
+      </div>
+    </section>
+
+    <!-- Suggested 1-Day Travel Plan Section -->
+    <section id="plan-section" class="scroll-mt-20">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Tomorrow • Thursday, Dec 31, 2026</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">🗓️ 1-Day Round-Trip Schedule</h2>
+        <p class="text-sm text-slate-600 mt-1">Leave Kozhikode early, cover Wayanad's top scenic spots by afternoon, and return to Kozhikode by evening for night hangouts and New Year's Eve celebrations.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5" id="itinerary-grid"></div>
+    </section>
+
+    <!-- New Year's Eve Celebrations in Kozhikode Section -->
+    <section id="nye-section" class="scroll-mt-20">
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-emerald-950 text-white p-6 sm:p-8 shadow-xl border border-indigo-500/20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-300 text-xs font-bold uppercase tracking-wider">
+              🎉 Tomorrow Night • Dec 31, 2026
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-2 tracking-tight">New Year's Eve Celebrations in Kozhikode</h2>
+            <p class="text-sm text-indigo-100/80 mt-1 max-w-2xl">Live concerts, countdown parties, rooftop buffets, and free festive illuminations happening around Kozhikode tomorrow night to welcome 2027.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="nye-events-grid"></div>
+      </div>
+    </section>
+
+    <!-- Travel Note Section -->
+    <section id="note-section" class="scroll-mt-20">
+      <div class="rounded-2xl bg-amber-50/90 border border-amber-200/90 p-5 sm:p-6 flex flex-col sm:flex-row gap-4 items-start">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+          <i data-lucide="info" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-amber-950">📌 1-Day Trip &amp; NYE Travel Note</h3>
+          <p class="mt-1.5 text-sm text-amber-900/90 leading-relaxed">
+            Because Wayanad's attractions are spread across different zones and you are returning to Kozhikode the same evening, start early (around 6:00–6:30 AM) and focus on the Vythiri–Banasura circuit (Part 1 + Banasura Sagar Dam / Karlad Lake) to avoid ghat road rush before dark. Check entry timings, NYE ticket availability, and Kozhikode city traffic restrictions before heading out.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500">
+      <p class="font-medium text-slate-700">❤️ Explore Wayanad by day &amp; welcome 2027 in Kozhikode! 🌿✨</p>
+      <p class="text-xs">Map tiles powered by Esri ArcGIS • Links open Google Maps &amp; ticketing pages</p>
+    </div>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="relative aspect-[4/3] card-img-wrap">
+        <img id="modal-img" src="" alt="" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+        <button type="button" id="modal-close-btn" aria-label="Close modal" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-950/65 text-white hover:bg-slate-950 flex items-center justify-center transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <span id="modal-badge" class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-950/80 text-emerald-100 backdrop-blur-sm"></span>
+      </div>
+      <div class="p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 id="modal-title" class="text-xl font-bold text-slate-900"></h3>
+            <p id="modal-area" class="text-xs font-medium text-emerald-700 mt-0.5 flex items-center gap-1"></p>
+          </div>
+          <span id="modal-emoji" class="text-2xl"></span>
+        </div>
+        <p id="modal-desc" class="mt-3 text-sm text-slate-600 leading-relaxed"></p>
+        <div class="mt-3 text-xs text-slate-400 font-mono" id="modal-coords"></div>
+
+        <div class="mt-5 flex flex-wrap gap-2.5">
+          <button type="button" id="modal-map-btn" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition-colors">
+            <i data-lucide="map-pin" class="w-4 h-4"></i>
+            Show on Map
+          </button>
+          <a id="modal-gmaps-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition-colors">
+            <i data-lucide="navigation" class="w-4 h-4"></i>
+            Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg opacity-0 transition-opacity duration-200"></div>
+
+  <script>
+    const START_POINT = {
+      id: 'kozhikode',
+      name: 'Kozhikode (Start & Return)',
+      subtitle: 'Start early via NH 766 & return here by evening for NYE 2027',
+      area: 'Kozhikode, Kerala',
+      lat: 11.2489,
+      lng: 75.7839,
+      emoji: '🚗'
+    };
+
+    const ATTRACTIONS = [
+      // PART 1: KOZHIKODE -> WAYANAD
+      {
+        id: 'thamarassery-churam',
+        num: 1,
+        part: 'part1',
+        partLabel: 'Part 1 • On the Way',
+        name: 'Thamarassery Churam',
+        subtitle: 'Famous 9 Hairpin Bends',
+        emoji: '🏔️',
+        area: 'NH 766, Adivaram to Lakkidi',
+        lat: 11.4983,
+        lng: 76.0222,
+        image: 'https://upload.wikimedia.org/wikipedia/commons/6/6e/View_point_of_Thamarassery_Churam.jpg',
+        fallback: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSX0JRX08YJpbTnQmwkJy5wh0hVUqjowHkWJlcmOCzwVg4UhGJM6wdWuWXD&s=10'
+      },
+      {
+        id: 'lakkidi-viewpoint',
+        num: 2,
+        part: 'part1',
+        partLabel: 'Part 1 • On the Way',
+        name: 'Lakkidi Viewpoint',
+        subtitle: 'Beautiful Mountain & Valley Views',
+        emoji: '🌄',
+        area: 'Lakkidi, Vythiri',
+        lat: 11.5118,
+        lng: 76.0188,
+        image: 'https://d26dp53kz39178.cloudfront.net/media/uploads/Travel_Guide_Images/Lakkidi_view_point-1725714429126.jpg',
+        fallback: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKcZnS3ouOzVyF-N3I2GTk44SuzVABAFYIGkKLOHlKMkhGg5LB3Heqov4&s=10'
+      },
+      {
+        id: 'chain-tree',
+        num: 3,
+        part: 'part1',
+        partLabel: 'Part 1 • On the Way',
+        name: 'Chain Tree',
+        subtitle: 'Famous Historical Spot',
+        emoji: '🌳',
+        area: 'Lakkidi, NH 766',
+        lat: 11.5191,
+        lng: 76.0209,
+        image: 'https://www.gowayanad.info/images/chaintree.jpg',
+        fallback: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlmiq9Khmda-bpdDclxZtfmJPWemun5wUrVBikWwsC9u3QqxqekSjEq5k&s=10'
+      },
+      {
+        id: 'pookode-lake',
+        num: 4,
+        part: 'part1',
+        partLabel: 'Part 1 • On the Way',
+        name: 'Pookode Lake',
+        subtitle: 'Boating & Forest Scenery',
+        emoji: '🚣',
+        area: 'Pookode, Vythiri',
+        lat: 11.5403,
+        lng: 76.0272,
+        image: 'https://wayanadfort.com/images/pookode-lake-wayanad.jpg',
+        fallback: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHsBlv35p20Ao-L5rbA8Uzvsa0cmLnhP2pZEi8mC1vxunJPOAXfipxa9k&s=10'
+      },
+      {
+        id: 'honey-museum',
+        num: 5,
+        part: 'part1',
+        partLabel: 'Part 1 • On the Way',
+        name: 'Honey Museum',
+        subtitle: 'Honey Exhibition & Tasting',
+        emoji: '🍯',
+        area: 'Vythiri, Wayanad',
+        lat: 11.5561,
+        lng: 76.0389,
+        image: 'https://honeymuseum.in/assets/main_building.png',
+        fallback: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfKTLz3zMg8_JyVghZbNTbEG1JOv7xU542oympGSAYgmz0pVU_7MI_saQ&s=10'
+      },
+
+      // PART 2: AFTER REACHING WAYANAD
+      {
+        id: 'banasura-sagar-dam',
+        num: 1,
+        part: 'part2',
+        partLabel: 'Part 2 • Wayanad',
+        name: 'Banasura Sagar Dam',
+        subtitle: 'Beautiful Reservoir & Mountain Views',
+        emoji: '🏞️',
+        area: 'Padinjarathara, Wayanad',
+        lat: 11.6700,
+        lng: 75.9578,
+        image: 'https://4restholidays.com/images/wayanad/banasura-sagar.webp',
+        fallback: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkxKS1tHASzA8wS2y-d6aId87pDwpzuYCIz2HUNi2mln3lkraB64xollOk&s=10'
+      },
+      {
+        id: '900-kandi',
+        num: 2,
+        part: 'part2',
+        partLabel: 'Part 2 • Wayanad',
+        name: '900 Kandi Glass Bridge',
+        subtitle: 'Glass Bridge Experience & Jeep Safari',
+        emoji: '🌉',
+        area: 'Thollayiram Kandi, Meppadi',
+        lat: 11.5579,
+        lng: 76.1320,
+        image: 'https://www.theskypark900kandi.com/wp-content/uploads/slider/cache/ce90556b6e1ada4fe0811f1bf8b7883f/banner-1200X800-01.jpg',
+        fallback: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjujFhuKQenOLh-JxJYndU2qL3ia3O9Foe2EivDttW8J6wxP71wSxeNMaV&s=10'
+      },
+      {
+        id: 'soochipara-waterfalls',
+        num: 3,
+        part: 'part2',
+        partLabel: 'Part 2 • Wayanad',
+        name: 'Soochipara Waterfalls',
+        subtitle: 'Beautiful Three-Tier Waterfall',
+        emoji: '🌊',
+        area: 'Vellarimala, Meppadi',
+        lat: 11.5122,
+        lng: 76.1631,
+        image: 'https://lanternstay.com/wp-content/uploads/2023/09/100816080236BannerImageSOOCHIPPARAWATERFALLSIMAGE-15_20180118201857.jpg',
+        fallback: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsHJlz2EBf5SiQg2nDp5w1UOGxAZr-sWKQnNdq-TD0RjrPClQy2TG7x4wN&s=10'
+      },
+      {
+        id: 'edakkal-caves',
+        num: 4,
+        part: 'part2',
+        partLabel: 'Part 2 • Wayanad',
+        name: 'Edakkal Caves',
+        subtitle: 'Ancient Rock Carvings',
+        emoji: '🪨',
+        area: 'Ambukuthi Hills, Sulthan Bathery',
+        lat: 11.6247,
+        lng: 76.2358,
+        image: 'https://upload.wikimedia.org/wikipedia/commons/c/cd/Prehistoric_petroglyphs_in_the_Edakkal_Caves_Wayanad_Kerala_India_34.jpg',
+        fallback: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7lWATVyheWgcv5Eq4a4WKc1Nx2EOcxqXCAlOS_SyEKYNUxSBV_9uzVpSo&s=10'
+      },
+      {
+        id: 'muthanga-sanctuary',
+        num: 5,
+        part: 'part2',
+        partLabel: 'Part 2 • Wayanad',
+        name: 'Wayanad Wildlife Sanctuary (Muthanga)',
+        subtitle: 'Wildlife & Forest Safari',
+        emoji: '🐘',
+        area: 'Muthanga, Sulthan Bathery',
+        lat: 11.6667,
+        lng: 76.3500,
+        image: 'https://www.onmycanvas.com/wp-content/uploads/2024/03/a-mother-and-baby-elephant-crossing-the-calicut-bangalore-highway-near-muthanga-wildlife-sanctuary.jpg.webp',
+        fallback: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrwfpuEXGWqmLaDNhYOCw-4BFX0nUJwE12xMbSTpZAL__PHVYJOb3ZXns&s=10'
+      },
+      {
+        id: 'kurumbalakotta',
+        num: 6,
+        part: 'part2',
+        partLabel: 'Part 2 • Wayanad',
+        name: 'Kurumbalakotta Viewpoint',
+        subtitle: 'Panoramic Mountain Views',
+        emoji: '🌄',
+        area: 'Kottathara, near Kalpetta',
+        lat: 11.6964,
+        lng: 76.0343,
+        image: 'https://upload.wikimedia.org/wikipedia/commons/f/f2/Kurumbalakotta_hillock_08.jpg',
+        fallback: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTr543jY2OYGN8XE2vQlfl94aOACQzpkloCQD3nsKkiLR2coHM-h96b0S7_&s=10'
+      },
+      {
+        id: 'karlad-lake',
+        num: 7,
+        part: 'part2',
+        partLabel: 'Part 2 • Wayanad',
+        name: 'Karlad Lake',
+        subtitle: 'Boating & Adventure Activities',
+        emoji: '🚣',
+        area: 'Thariode, near Banasura',
+        lat: 11.6506,
+        lng: 75.9817,
+        image: 'https://www.keralatourism.org/images/enchanting_kerala/large/activities_at_karlad_lake20191130054741_969_1.JPG',
+        fallback: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxAH3iG4EpRR16E4ofjqXg20Or_J6dyaLFjes-Ur2hnl08rGQ-6uxfLVc&s=10'
+      },
+      {
+        id: 'meenmutty-waterfalls',
+        num: 8,
+        part: 'part2',
+        partLabel: 'Part 2 • Wayanad',
+        name: 'Meenmutty Waterfalls',
+        subtitle: 'Scenic Waterfall & Trekking',
+        emoji: '🌊',
+        area: 'Banasura Hills, Padinjarathara',
+        lat: 11.6776,
+        lng: 75.9381,
+        image: 'https://www.trawell.in/admin/images/upload/049130561MeenmuttyFalls_Main.jpg',
+        fallback: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLfe4bUTd8Af0CJVguU07emcaYTQMNYPNbz_4gM2S0JPGzwWgxV48LeJBQ&s=10'
+      },
+      {
+        id: 'phantom-rock',
+        num: 9,
+        part: 'part2',
+        partLabel: 'Part 2 • Wayanad',
+        name: 'Phantom Rock',
+        subtitle: 'Unique Natural Rock Formation',
+        emoji: '🪨',
+        area: 'Ambalavayal, Wayanad',
+        lat: 11.6366,
+        lng: 76.2046,
+        image: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Phantom_Rock4.jpg',
+        fallback: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWN9VuX4YKsuMnVirjepzjDCZi49DzhS6Yr0BKYx5f4eaFpBRQbaDDaoI&s=10'
+      },
+      {
+        id: 'thirunelli-temple',
+        num: 10,
+        part: 'part2',
+        partLabel: 'Part 2 • Wayanad',
+        name: 'Thirunelli Temple',
+        subtitle: 'Beautiful Temple Surrounded by Mountains',
+        emoji: '🛕',
+        area: 'Brahmagiri Hills, North Wayanad',
+        lat: 11.9070,
+        lng: 75.9908,
+        image: 'https://www.keralatourism.org/images/temple/video/thumb/Thirunelli_Mahavishnu_Temple-02012020120422.jpg',
+        fallback: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkPfXKyjtCAlxCClNBR3NnDe2hEyYggM5XV31_XQ4908GirscM9_1KRmfA&s=10'
+      },
+
+      // PART 3: KOZHIKODE NIGHT ATTRACTIONS (TOMORROW EVENING & NIGHT)
+      {
+        id: 'kozhikode-beach',
+        num: 1,
+        part: 'night',
+        partLabel: 'Kozhikode • Night',
+        name: 'Kozhikode Beach',
+        subtitle: 'Lively night promenade, historic piers & late-night seafood / Kallummakaya stalls (open till midnight+)',
+        emoji: '🌊',
+        area: 'Beach Road, Kozhikode',
+        lat: 11.2555,
+        lng: 75.7692,
+        image: 'https://www.keralatourism.org/ktadmin/img/pages/tablet/kozhikode-beach-1724136214_acb2b1942e7661b3522a.webp',
+        fallback: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIL8MKHJ5IFmifrorcOWAr8ehH9CD5TjAt54x0qpmcmBbH8kHzKRux97RN&s=10'
+      },
+      {
+        id: 'mananchira-square',
+        num: 2,
+        part: 'night',
+        partLabel: 'Kozhikode • Night',
+        name: 'Mananchira Square (Festive Lights)',
+        subtitle: 'Illuminated heritage square hosting the special Christmas & New Year Thematic Lighting (26 Dec – 3 Jan)',
+        emoji: '✨',
+        area: 'Mananchira, City Centre',
+        lat: 11.2535,
+        lng: 75.7813,
+        image: 'https://img-mm.manoramaonline.com/content/dam/mm/mo/archive/district-news/kozhikode/images/2026/12/25/mananchira-square-christmas-lights-kozhikode.jpg?crop=roi3',
+        fallback: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3eal5q9NQW4iFbMdseBuoxz2eEuWI6g8yIP1Xklu9khkyxk8pGaT7xBRW&s=10'
+      },
+      {
+        id: 'sm-street',
+        num: 3,
+        part: 'night',
+        partLabel: 'Kozhikode • Night',
+        name: 'SM Street (Mittayi Theruvu)',
+        subtitle: 'Lit pedestrian shopping arcade famous for Kozhikodan Halwa, banana chips & evening buzz (best before 9:30 PM)',
+        emoji: '🛍️',
+        area: 'Near Mananchira, Kozhikode',
+        lat: 11.2509,
+        lng: 75.7811,
+        image: 'https://cf-images.assettype.com/tnm%2Fimport%2Fsites%2Fdefault%2Ffiles%2FMittai_Theruvu_main.jpg?w=480&auto=format%2Ccompress&fit=max',
+        fallback: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRXo7HgDDeLU23fOov_sQhFiu67ijC9hUugjopGmN5531FpgpRz2XAhLg&s=10'
+      },
+      {
+        id: 'beypore-beach',
+        num: 4,
+        part: 'night',
+        partLabel: 'Kozhikode • Night',
+        name: 'Beypore Beach & Pulimutt Pier',
+        subtitle: 'Breezy 1 km stone walkway stretching into the sea at the Chaliyar estuary (open till 10:30 PM)',
+        emoji: '🌉',
+        area: 'Beypore, South Kozhikode',
+        lat: 11.1791,
+        lng: 75.8102,
+        image: 'https://media1.thrillophilia.com/filestore/2tbkjeqahsc7i1ht87ftrrdxcr8w_1584443091_shutterstock_1435182341.jpg',
+        fallback: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCnr6GuirP9C2A4VetfX7Fh-O1ZbD978gdnAByChFeiP7hFe43ClvpPUSL&s=10'
+      }
+    ];
+
+    const SUGGESTED_PLAN = [
+      {
+        phase: 'Morning',
+        badge: '6:30 AM – 12:30 PM • Wayanad Ascent',
+        icon: 'sunrise',
+        accent: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        steps: [
+          { label: 'Start early from Kozhikode (NH 766)', refId: 'kozhikode' },
+          { label: 'Drive up Thamarassery Churam (9 Hairpin Bends)', refId: 'thamarassery-churam' },
+          { label: 'Lakkidi Viewpoint & Chain Tree', refId: 'lakkidi-viewpoint' },
+          { label: 'Boating at Pookode Lake', refId: 'pookode-lake' },
+          { label: 'Quick tasting stop at Honey Museum', refId: 'honey-museum' }
+        ]
+      },
+      {
+        phase: 'Afternoon & Return',
+        badge: '12:30 PM – 6:30 PM • Dam & Drive Back',
+        icon: 'sun',
+        accent: 'bg-teal-50 text-teal-700 border-teal-200',
+        steps: [
+          { label: 'Lunch in Vythiri / Kalpetta', refId: null },
+          { label: 'Banasura Sagar Dam (or Karlad Lake nearby)', refId: 'banasura-sagar-dam' },
+          { label: 'Start descent down Thamarassery Churam by 4:30 PM', refId: 'thamarassery-churam' },
+          { label: 'Arrive back in Kozhikode by evening', refId: 'kozhikode' }
+        ]
+      },
+      {
+        phase: 'Evening & NYE Night',
+        badge: '6:30 PM – Midnight • Kozhikode 2027',
+        icon: 'sparkles',
+        accent: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        steps: [
+          { label: 'Mananchira Square Festive Lights & SM Street Halwa', refId: 'mananchira-square' },
+          { label: 'Kozhikode Beach night walk & seafood snacks', refId: 'kozhikode-beach' },
+          { label: 'Join a Kozhikode NYE 2027 Countdown Event', refId: null },
+          { label: 'Welcome 2027 at midnight!', refId: null }
+        ]
+      }
+    ];
+
+    const NYE_EVENTS = [
+      {
+        title: 'Calicut Countdown ft. Vineeth Sreenivasan Live',
+        tag: 'Mega Concert & DJ',
+        time: 'Thu, 31 Dec 2026 • 7:00 PM – 12:00 AM',
+        venue: 'LuLu Mall Open Arena, Mankave, Kozhikode',
+        price: '₹999 – ₹3,499 • All Ages',
+        details: 'Live performance by Vineeth Sreenivasan, DJ show, food counters, and a grand midnight countdown to 2027.',
+        link: 'https://www.indiaeve.com/event/calicut-countdown-vineeth-sreenivasan-live-kozhikode',
+        linkLabel: 'Tickets on Indiaeve',
+        mapQuery: '11.2405,75.8030'
+      },
+      {
+        title: 'Hola NYE – Calicut\'s Biggest New Year\'s Eve',
+        tag: 'Music & Flea Market',
+        time: 'Thu, 31 Dec 2026 • 4:00 PM – 12:30 AM',
+        venue: 'Calicut Trade Centre, Kozhikode',
+        price: 'Ticketed • All Ages',
+        details: 'Live music & DJ lineup (MHR, Shankar Tribe, Beat Inspector), food stalls, flea market, and midnight countdown.',
+        link: 'https://in.bookmyshow.com/events/hola-nye-calicut-s-biggest-new-year-s-eve/et8e0z13xg',
+        linkLabel: 'Tickets on BookMyShow',
+        mapQuery: 'Calicut+Trade+Centre+Kozhikode'
+      },
+      {
+        title: 'Mananchira Christmas & New Year Lights',
+        tag: 'Free Public Celebration',
+        time: 'Evening • 26 Dec 2026 – 3 Jan 2027',
+        venue: 'Mananchira Square, Kozhikode',
+        price: 'Free Entry • Family Friendly',
+        details: 'Special thematic lighting installations and festive decor across Mananchira Square—great right before heading to the beach.',
+        link: null,
+        linkLabel: null,
+        mapQuery: '11.2535,75.7813'
+      },
+      {
+        title: 'Samudra NYE Rooftop Party ft. DJ Meera',
+        tag: 'Rooftop DJ & Buffet',
+        time: 'Thu, 31 Dec 2026 • 7:00 PM – 12:00 AM',
+        venue: 'Kovilakam Residency, Mini Bypass, Govindapuram',
+        price: '₹1,299 • 23+ with Valid ID',
+        details: 'Open-sky rooftop celebration with live DJ Meera, unlimited buffet, and live food counters included in the pass.',
+        link: 'https://www.indiaeve.com/event/samudra-new-years-eve-rooftop-party-calicut',
+        linkLabel: 'Passes on Indiaeve',
+        mapQuery: 'Kovilakam+Residency+Govindapuram+Kozhikode'
+      },
+      {
+        title: 'NYE Gala Dinner ft. DJ Ruchi',
+        tag: 'Gala Dinner & DJ',
+        time: 'Thu, 31 Dec 2026 • 8:00 PM onwards',
+        venue: 'Tiara by MPS, Mavoor Road, Arayidathupalam',
+        price: 'Table Reservation • Ph: 7559875552',
+        details: 'Festive New Year\'s Eve gala dinner paired with DJ Ruchi live in central Kozhikode.',
+        link: null,
+        linkLabel: null,
+        mapQuery: 'Tiara+by+MPS+Mavoor+Road+Kozhikode'
+      },
+      {
+        title: 'Grand NYE 2027 & After Dark (DJ Lavie & Roshan)',
+        tag: 'Hotel Party & Lounge',
+        time: 'Thu, 31 Dec 2026 • Evening onwards',
+        venue: 'Gokulam Grand / Stadia Resto Bar, Arayidathupalam',
+        price: 'Advance Booking Recommended',
+        details: 'Hotel New Year\'s Eve celebration plus B2B DJ sets at Stadia Resto Bar to ring in 2027.',
+        link: null,
+        linkLabel: null,
+        mapQuery: 'Gokulam+Grand+Arayidathupalam+Kozhikode'
+      }
+    ];
+
+    const ITINERARY_ROUTE_IDS = [
+      'kozhikode',
+      'thamarassery-churam',
+      'lakkidi-viewpoint',
+      'chain-tree',
+      'pookode-lake',
+      'honey-museum',
+      'banasura-sagar-dam',
+      'mananchira-square',
+      'kozhikode-beach'
+    ];
+
+    const state = {
+      filter: 'all',
+      search: '',
+      mapLayer: 'all',
+      basemap: 'topo',
+      visited: new Set(),
+      selectedId: null
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('wayanad_trip_visited') || '[]');
+      if (Array.isArray(saved)) {
+        saved.forEach((id) => state.visited.add(id));
+      }
+    } catch (e) {
+      // Ignore storage restrictions
+    }
+
+    function saveVisited() {
+      try {
+        localStorage.setItem('wayanad_trip_visited', JSON.stringify(Array.from(state.visited)));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function gmapsUrl(lat, lng) {
+      return `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+    }
+
+    function gmapsQueryUrl(query) {
+      return `https://www.google.com/maps/search/?api=1&query=${query}`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function attachImageFallback(imgEl) {
+      imgEl.addEventListener('error', function onErr() {
+        const fb = imgEl.getAttribute('data-fallback');
+        if (fb && imgEl.src !== fb) {
+          imgEl.src = fb;
+        } else {
+          imgEl.removeEventListener('error', onErr);
+          imgEl.style.opacity = '0';
+        }
+      });
+    }
+
+    // --- Leaflet Map Setup ---
+    let map;
+    let topoLayer;
+    let satLayer;
+    let markersLayer;
+    let routeLineLayer;
+    const markerById = new Map();
+
+    function initMap() {
+      map = L.map('wayanad-map', {
+        center: [11.50, 75.98],
+        zoom: 10,
+        scrollWheelZoom: false
+      });
+
+      topoLayer = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+        { attribution: 'Tiles &copy; Esri', maxZoom: 18 }
+      );
+
+      satLayer = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        { attribution: 'Tiles &copy; Esri', maxZoom: 18 }
+      );
+
+      topoLayer.addTo(map);
+      markersLayer = L.layerGroup().addTo(map);
+      routeLineLayer = L.layerGroup().addTo(map);
+
+      renderMapMarkers(true);
+    }
+
+    function createPinIcon(label, cssClass) {
+      return L.divIcon({
+        className: '',
+        html: `<div class="custom-pin ${cssClass}">${label}</div>`,
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
+        popupAnchor: [0, -16]
+      });
+    }
+
+    function buildPopupHtml(item, isStart) {
+      if (isStart) {
+        return `
+          <div class="p-3.5">
+            <div class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Start &amp; Evening Return</div>
+            <div class="text-sm font-bold text-slate-900 mt-0.5">${item.emoji} ${item.name}</div>
+            <p class="text-xs text-slate-600 mt-1">${item.subtitle}</p>
+            <a href="${gmapsUrl(item.lat, item.lng)}" target="_blank" rel="noopener noreferrer"
+               class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:underline">
+              Open in Google Maps &rarr;
+            </a>
+          </div>
+        `;
+      }
+      const badgeBg = item.part === 'night' ? 'bg-indigo-950/85' : 'bg-emerald-950/80';
+      return `
+        <div>
+          <div class="h-28 w-full ${item.part === 'night' ? 'card-img-wrap-night' : 'card-img-wrap'} relative overflow-hidden">
+            <img src="${item.fallback}" alt="${item.name}" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-semibold ${badgeBg} text-white">${item.partLabel}</span>
+          </div>
+          <div class="p-3">
+            <div class="text-sm font-bold text-slate-900 leading-snug">${item.name}</div>
+            <div class="text-xs text-slate-600 mt-0.5">${item.subtitle}</div>
+            <div class="text-[11px] text-emerald-700 font-medium mt-1">${item.area}</div>
+            <div class="mt-2.5 flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+              <a href="${gmapsUrl(item.lat, item.lng)}" target="_blank" rel="noopener noreferrer"
+                 class="text-xs font-semibold text-emerald-700 hover:text-emerald-900">
+                Google Maps &rarr;
+              </a>
+              <button type="button" data-open-detail="${item.id}" class="text-xs font-semibold text-slate-600 hover:text-slate-900">
+                Details
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMapMarkers(shouldFit) {
+      if (!map) return;
+      markersLayer.clearLayers();
+      routeLineLayer.clearLayers();
+      markerById.clear();
+
+      const pointsToFit = [];
+      const showStart = state.mapLayer === 'all' || state.mapLayer === 'part1' || state.mapLayer === 'itinerary';
+
+      if (showStart) {
+        const startMarker = L.marker([START_POINT.lat, START_POINT.lng], {
+          icon: createPinIcon('S', 'pin-start')
+        }).bindPopup(buildPopupHtml(START_POINT, true));
+        startMarker.addTo(markersLayer);
+        markerById.set(START_POINT.id, startMarker);
+        pointsToFit.push([START_POINT.lat, START_POINT.lng]);
+      }
+
+      const visibleAttractions = ATTRACTIONS.filter((a) => {
+        if (state.mapLayer === 'all') return true;
+        if (state.mapLayer === 'part1') return a.part === 'part1';
+        if (state.mapLayer === 'part2') return a.part === 'part2';
+        if (state.mapLayer === 'night') return a.part === 'night';
+        if (state.mapLayer === 'itinerary') return ITINERARY_ROUTE_IDS.includes(a.id);
+        return true;
+      });
+
+      visibleAttractions.forEach((item) => {
+        const isVisited = state.visited.has(item.id);
+        let pinClass = 'pin-part2';
+        if (isVisited) pinClass = 'pin-visited';
+        else if (item.part === 'part1') pinClass = 'pin-part1';
+        else if (item.part === 'night') pinClass = 'pin-night';
+
+        let label = `${item.num}`;
+        if (state.mapLayer === 'itinerary') {
+          label = String(ITINERARY_ROUTE_IDS.indexOf(item.id));
+        } else if (item.part === 'part1') {
+          label = `A${item.num}`;
+        } else if (item.part === 'night') {
+          label = `N${item.num}`;
+        }
+
+        const marker = L.marker([item.lat, item.lng], {
+          icon: createPinIcon(label, pinClass)
+        }).bindPopup(buildPopupHtml(item, false));
+
+        marker.addTo(markersLayer);
+        markerById.set(item.id, marker);
+        pointsToFit.push([item.lat, item.lng]);
+      });
+
+      if (state.mapLayer === 'itinerary' || state.mapLayer === 'part1') {
+        const routeIds = state.mapLayer === 'part1'
+          ? ['kozhikode', 'thamarassery-churam', 'lakkidi-viewpoint', 'chain-tree', 'pookode-lake', 'honey-museum']
+          : ITINERARY_ROUTE_IDS;
+
+        const latlngs = routeIds.map((id) => {
+          if (id === 'kozhikode') return [START_POINT.lat, START_POINT.lng];
+          const found = ATTRACTIONS.find((a) => a.id === id);
+          return found ? [found.lat, found.lng] : null;
+        }).filter(Boolean);
+
+        L.polyline(latlngs, {
+          color: '#059669',
+          weight: 3.5,
+          opacity: 0.85,
+          dashArray: '8, 8'
+        }).addTo(routeLineLayer);
+      }
+
+      if (shouldFit && pointsToFit.length > 0) {
+        map.fitBounds(pointsToFit, { padding: [36, 36], maxZoom: 13 });
+      }
+    }
+
+    function focusOnMap(id) {
+      const mapEl = document.getElementById('map-section');
+      mapEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      if (!markerById.has(id)) {
+        state.mapLayer = 'all';
+        updateMapFilterButtons();
+        renderMapMarkers(false);
+      }
+
+      const marker = markerById.get(id);
+      if (marker) {
+        const latlng = marker.getLatLng();
+        map.flyTo(latlng, 14, { duration: 0.8 });
+        setTimeout(() => marker.openPopup(), 450);
+      }
+    }
+
+    // --- Attractions Grid ---
+    function renderAttractions() {
+      const grid = document.getElementById('attractions-grid');
+      const emptyState = document.getElementById('empty-state');
+      const q = state.search.trim().toLowerCase();
+
+      const filtered = ATTRACTIONS.filter((item) => {
+        if (state.filter === 'part1' && item.part !== 'part1') return false;
+        if (state.filter === 'part2' && item.part !== 'part2') return false;
+        if (state.filter === 'night' && item.part !== 'night') return false;
+        if (state.filter === 'visited' && !state.visited.has(item.id)) return false;
+        if (q) {
+          const hay = `${item.name} ${item.subtitle} ${item.area} ${item.partLabel}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        grid.innerHTML = filtered.map((item) => {
+          const isVisited = state.visited.has(item.id);
+          let partBadgeClass = 'bg-teal-800/90 text-white';
+          if (item.part === 'part1') partBadgeClass = 'bg-emerald-600/90 text-white';
+          else if (item.part === 'night') partBadgeClass = 'bg-indigo-700/90 text-white';
+
+          const imgBgClass = item.part === 'night' ? 'card-img-wrap-night' : 'card-img-wrap';
+
+          return `
+            <article class="group bg-white rounded-2xl border ${isVisited ? 'border-amber-300 ring-1 ring-amber-200' : 'border-slate-200'} overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+              <div class="relative aspect-[4/3] ${imgBgClass} overflow-hidden cursor-pointer" data-open-detail="${item.id}">
+                <img
+                  src="${item.image}"
+                  data-fallback="${item.fallback}"
+                  alt="${item.name}"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  class="card-photo w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950/60 to-transparent pointer-events-none"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold backdrop-blur-sm ${partBadgeClass}">
+                  ${item.partLabel}
+                </span>
+                <button
+                  type="button"
+                  data-toggle-visited="${item.id}"
+                  aria-label="Mark ${item.name} as visited"
+                  class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold flex items-center gap-1 backdrop-blur-sm transition-colors ${isVisited ? 'bg-amber-500 text-white' : 'bg-white/90 text-slate-700 hover:bg-white'}"
+                >
+                  <span>${isVisited ? '✓ Visited' : 'Mark Visited'}</span>
+                </button>
+              </div>
+
+              <div class="p-4 flex-1 flex flex-col">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-bold text-slate-900 text-base leading-snug cursor-pointer hover:text-emerald-700 transition-colors" data-open-detail="${item.id}">
+                    ${item.num}. ${item.name}
+                  </h3>
+                  <span class="text-lg shrink-0" aria-hidden="true">${item.emoji}</span>
+                </div>
+                <p class="text-sm text-slate-600 mt-1">${item.subtitle}</p>
+                <p class="text-xs text-slate-500 mt-2 flex items-center gap-1">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 ${item.part === 'night' ? 'text-indigo-600' : 'text-emerald-600'} shrink-0"></i>
+                  <span>${item.area}</span>
+                </p>
+
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2 mt-auto">
+                  <button
+                    type="button"
+                    data-focus-map="${item.id}"
+                    class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl ${item.part === 'night' ? 'bg-indigo-50 hover:bg-indigo-100 text-indigo-800' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800'} text-xs font-semibold transition-colors"
+                  >
+                    <i data-lucide="map" class="w-3.5 h-3.5"></i>
+                    View on Map
+                  </button>
+                  <a
+                    href="${gmapsUrl(item.lat, item.lng)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors"
+                  >
+                    <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                    Directions
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.card-photo').forEach(attachImageFallback);
+        if (window.lucide) lucide.createIcons();
+      }
+
+      updateVisitedCounters();
+    }
+
+    function renderItinerary() {
+      const container = document.getElementById('itinerary-grid');
+      container.innerHTML = SUGGESTED_PLAN.map((block) => {
+        const stepsHtml = block.steps.map((step, idx) => {
+          const isVisited = step.refId && state.visited.has(step.refId);
+          return `
+            <li class="flex items-start justify-between gap-2 py-2.5 ${idx > 0 ? 'border-t border-slate-100' : ''}">
+              <div class="flex items-start gap-2.5">
+                <span class="mt-0.5 w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 ${isVisited ? 'bg-amber-500 text-white' : 'bg-emerald-100 text-emerald-800'}">
+                  ${isVisited ? '✓' : idx + 1}
+                </span>
+                <span class="text-sm ${isVisited ? 'text-slate-500 line-through' : 'text-slate-800 font-medium'}">${step.label}</span>
+              </div>
+              ${step.refId ? `
+                <button type="button" data-focus-map="${step.refId}" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 shrink-0 px-2 py-0.5 rounded-md hover:bg-emerald-50">
+                  Map
+                </button>
+              ` : ''}
+            </li>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl border ${block.accent} flex items-center justify-center">
+                  <i data-lucide="${block.icon}" class="w-4 h-4"></i>
+                </span>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-base">${block.phase}</h3>
+                  <div class="text-xs text-slate-500">${block.badge}</div>
+                </div>
+              </div>
+            </div>
+            <ul class="mt-1">${stepsHtml}</ul>
+          </div>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderNyeEvents() {
+      const container = document.getElementById('nye-events-grid');
+      container.innerHTML = NYE_EVENTS.map((ev) => `
+        <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-5 flex flex-col justify-between hover:bg-white/15 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-400/20 text-amber-200 border border-amber-300/25">
+                ${ev.tag}
+              </span>
+              <span class="text-xs font-medium text-emerald-300">${ev.price}</span>
+            </div>
+            <h3 class="mt-3 text-base font-bold text-white leading-snug">${ev.title}</h3>
+            <p class="mt-1.5 text-xs text-indigo-200 flex items-center gap-1.5">
+              <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>${ev.time}</span>
+            </p>
+            <p class="mt-1 text-xs text-emerald-200 flex items-center gap-1.5">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>${ev.venue}</span>
+            </p>
+            <p class="mt-2.5 text-xs text-slate-200/90 leading-relaxed">${ev.details}</p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center gap-2">
+            ${ev.link ? `
+              <a href="${ev.link}" target="_blank" rel="noopener noreferrer"
+                 class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition-colors">
+                <i data-lucide="ticket" class="w-3.5 h-3.5"></i>
+                ${ev.linkLabel}
+              </a>
+            ` : ''}
+            <a href="${gmapsQueryUrl(ev.mapQuery)}" target="_blank" rel="noopener noreferrer"
+               class="${ev.link ? '' : 'w-full'} inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold transition-colors">
+              <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+              Venue Map
+            </a>
+          </div>
+        </div>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updateVisitedCounters() {
+      const count = state.visited.size;
+      document.getElementById('visited-counter').textContent = `${count} / ${ATTRACTIONS.length} visited`;
+      document.getElementById('visited-tab-count').textContent = String(count);
+    }
+
+    function updateCardFilterButtons() {
+      document.querySelectorAll('.card-filter-btn').forEach((btn) => {
+        const filterKey = btn.getAttribute('data-filter');
+        const active = filterKey === state.filter;
+        const activeBg = filterKey === 'night' ? 'bg-indigo-700' : 'bg-emerald-700';
+        btn.className = active
+          ? `card-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold ${activeBg} text-white shadow-sm transition-colors`
+          : 'card-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-emerald-50 transition-colors';
+      });
+    }
+
+    function updateMapFilterButtons() {
+      document.querySelectorAll('.map-filter-btn').forEach((btn) => {
+        const layerKey = btn.getAttribute('data-layer');
+        const active = layerKey === state.mapLayer;
+        const activeBg = layerKey === 'night' ? 'bg-indigo-700' : 'bg-emerald-700';
+        btn.className = active
+          ? `map-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold ${activeBg} text-white shadow-sm transition-colors`
+          : 'map-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-emerald-50 transition-colors';
+      });
+    }
+
+    // --- Detail Modal ---
+    function openModal(id) {
+      const item = ATTRACTIONS.find((a) => a.id === id);
+      if (!item) return;
+      state.selectedId = id;
+
+      const modal = document.getElementById('detail-modal');
+      const img = document.getElementById('modal-img');
+      img.style.opacity = '1';
+      img.setAttribute('data-fallback', item.fallback);
+      img.src = item.image;
+      img.alt = item.name;
+
+      document.getElementById('modal-badge').textContent = item.partLabel;
+      document.getElementById('modal-title').textContent = item.name;
+      document.getElementById('modal-area').textContent = item.area;
+      document.getElementById('modal-emoji').textContent = item.emoji;
+      document.getElementById('modal-desc').textContent = item.subtitle;
+      document.getElementById('modal-coords').textContent = `GPS: ${item.lat.toFixed(4)}° N, ${item.lng.toFixed(4)}° E`;
+      document.getElementById('modal-gmaps-link').href = gmapsUrl(item.lat, item.lng);
+
+      modal.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal() {
+      state.selectedId = null;
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+
+    // --- Event Listeners ---
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.hero-bg-img').forEach(attachImageFallback);
+      attachImageFallback(document.getElementById('modal-img'));
+
+      initMap();
+      renderAttractions();
+      renderItinerary();
+      renderNyeEvents();
+      if (window.lucide) lucide.createIcons();
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      document.getElementById('card-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.card-filter-btn');
+        if (!btn) return;
+        state.filter = btn.getAttribute('data-filter');
+        updateCardFilterButtons();
+        renderAttractions();
+      });
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderAttractions();
+      });
+
+      document.getElementById('clear-filters-btn').addEventListener('click', () => {
+        state.filter = 'all';
+        state.search = '';
+        document.getElementById('search-input').value = '';
+        updateCardFilterButtons();
+        renderAttractions();
+      });
+
+      document.getElementById('map-layer-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.map-filter-btn');
+        if (!btn) return;
+        state.mapLayer = btn.getAttribute('data-layer');
+        updateMapFilterButtons();
+        renderMapMarkers(true);
+      });
+
+      document.querySelectorAll('.basemap-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-basemap');
+          if (target === state.basemap) return;
+          state.basemap = target;
+          if (target === 'satellite') {
+            map.removeLayer(topoLayer);
+            satLayer.addTo(map);
+          } else {
+            map.removeLayer(satLayer);
+            topoLayer.addTo(map);
+          }
+          document.querySelectorAll('.basemap-btn').forEach((b) => {
+            const active = b.getAttribute('data-basemap') === state.basemap;
+            b.className = active
+              ? 'basemap-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all'
+              : 'basemap-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+          });
+        });
+      });
+
+      document.getElementById('reset-map-btn').addEventListener('click', () => {
+        renderMapMarkers(true);
+      });
+
+      document.body.addEventListener('click', (e) => {
+        const visitedBtn = e.target.closest('[data-toggle-visited]');
+        if (visitedBtn) {
+          e.stopPropagation();
+          const id = visitedBtn.getAttribute('data-toggle-visited');
+          const item = ATTRACTIONS.find((a) => a.id === id);
+          if (state.visited.has(id)) {
+            state.visited.delete(id);
+            showToast(`Removed ${item ? item.name : 'stop'} from visited`);
+          } else {
+            state.visited.add(id);
+            showToast(`Marked ${item ? item.name : 'stop'} as visited!`);
+          }
+          saveVisited();
+          renderAttractions();
+          renderItinerary();
+          renderMapMarkers(false);
+          return;
+        }
+
+        const mapBtn = e.target.closest('[data-focus-map]');
+        if (mapBtn) {
+          const id = mapBtn.getAttribute('data-focus-map');
+          focusOnMap(id);
+          return;
+        }
+
+        const detailTrigger = e.target.closest('[data-open-detail]');
+        if (detailTrigger) {
+          const id = detailTrigger.getAttribute('data-open-detail');
+          openModal(id);
+        }
+      });
+
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('detail-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'detail-modal') closeModal();
+      });
+      document.getElementById('modal-map-btn').addEventListener('click', () => {
+        const id = state.selectedId;
+        closeModal();
+        if (id) focusOnMap(id);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.selectedId) closeModal();
+      });
+    });
+  </script>
+</body>
+</html>
