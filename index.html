@@ -65,9 +65,222 @@
     .card-img-wrap-night {
       background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
     }
+    /* --- Site Opening Animation --- */
+    @keyframes introPathDraw {
+      from { stroke-dashoffset: 320; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes introPopUp {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes introBufferSlide {
+      0% { transform: translateX(-100%); }
+      50% { transform: translateX(65%); }
+      100% { transform: translateX(220%); }
+    }
+    @keyframes elephantTrunkWave {
+      0%, 100% { transform: rotate(0deg); }
+      45% { transform: rotate(-16deg); }
+      75% { transform: rotate(6deg); }
+    }
+    @keyframes elephantEarFlap {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-10deg); }
+    }
+    @keyframes elephantBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+    @keyframes cloudDrift {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(14px); }
+    }
+    .elephant-group {
+      animation: elephantBob 2.2s ease-in-out infinite;
+    }
+    .elephant-trunk {
+      transform-origin: 268px 82px;
+      animation: elephantTrunkWave 1.8s ease-in-out infinite;
+    }
+    .elephant-ear {
+      transform-origin: 256px 76px;
+      animation: elephantEarFlap 1.6s ease-in-out infinite;
+    }
+    .intro-cloud {
+      animation: cloudDrift 5s ease-in-out infinite;
+    }
+    @keyframes introMistFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(18px, -12px) scale(1.06); }
+    }
+    .intro-path {
+      stroke-dasharray: 320;
+      stroke-dashoffset: 320;
+      animation: introPathDraw 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+    }
+    .intro-pop-1 { opacity: 0; animation: introPopUp 0.6s ease-out 0.1s forwards; }
+    .intro-pop-2 { opacity: 0; animation: introPopUp 0.65s ease-out 0.3s forwards; }
+    .intro-pop-3 { opacity: 0; animation: introPopUp 0.65s ease-out 0.5s forwards; }
+    .intro-progress-fill {
+      width: 45%;
+      animation: introBufferSlide 1.4s ease-in-out infinite;
+    }
+    .intro-mist {
+      animation: introMistFloat 6s ease-in-out infinite;
+    }
+    #site-intro {
+      transition: transform 0.7s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.55s ease;
+    }
+    #site-intro.intro-exit {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    @keyframes heroFadeLift {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    body.hero-revealed #top h1 {
+      animation: heroFadeLift 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    body.hero-revealed #top p {
+      animation: heroFadeLift 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #site-intro { display: none !important; }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Site Opening Splash Animation -->
+  <div
+    id="site-intro"
+    class="hidden fixed inset-0 z-[100] flex flex-col items-center justify-center px-6 bg-gradient-to-br from-emerald-950 via-teal-950 to-slate-950 text-white overflow-hidden"
+    aria-label="Buffering animation for slow network"
+  >
+    <!-- Ambient Mist Glows -->
+    <div class="intro-mist pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-emerald-500/20 blur-3xl"></div>
+    <div class="intro-mist pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-indigo-500/25 blur-3xl"></div>
+
+    <button
+      type="button"
+      id="skip-intro-btn"
+      class="absolute top-5 right-5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-emerald-100 backdrop-blur-sm transition-colors"
+    >
+      Skip →
+    </button>
+
+    <div class="relative z-10 max-w-md w-full text-center flex flex-col items-center">
+      <!-- Animated Car Climbing Ghat + Wayanad Elephant Welcome Scene -->
+      <div class="intro-pop-1 mb-4 w-full">
+        <svg viewBox="0 0 360 175" class="w-full max-w-[360px] mx-auto drop-shadow-xl" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Car climbing Wayanad hill road with animated elephant">
+          <defs>
+            <linearGradient id="skyGlow" x1="180" y1="0" x2="180" y2="175" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#064e3b" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#022c22" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="hillBack" x1="180" y1="45" x2="180" y2="175" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0f766e"/>
+              <stop offset="100%" stop-color="#064e3b"/>
+            </linearGradient>
+            <linearGradient id="hillFront" x1="180" y1="80" x2="180" y2="175" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#059669"/>
+              <stop offset="100%" stop-color="#047857"/>
+            </linearGradient>
+            <linearGradient id="headlightBeam" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#fde68a" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+            </linearGradient>
+            <path id="climbRoadPath" d="M 16 156 C 72 154, 96 128, 138 118 C 178 108, 198 88, 238 82 C 276 76, 304 54, 344 42" />
+          </defs>
+
+          <rect width="360" height="175" rx="20" fill="url(#skyGlow)"/>
+          <circle cx="72" cy="36" r="18" fill="#fbbf24" opacity="0.9"/>
+          <circle cx="72" cy="36" r="28" fill="#fbbf24" opacity="0.18"/>
+
+          <g class="intro-cloud" opacity="0.35">
+            <ellipse cx="145" cy="34" rx="24" ry="7" fill="#ecfdf5"/>
+            <ellipse cx="160" cy="30" rx="16" ry="6" fill="#ecfdf5"/>
+          </g>
+          <g class="intro-cloud" opacity="0.25">
+            <ellipse cx="290" cy="24" rx="20" ry="5.5" fill="#ecfdf5"/>
+          </g>
+
+          <path d="M 0 135 L 55 78 L 118 112 L 190 52 L 266 96 L 320 46 L 360 76 L 360 175 L 0 175 Z" fill="url(#hillBack)" opacity="0.85"/>
+          <path d="M 0 158 C 75 148, 135 112, 215 96 C 278 83, 318 66, 360 56 L 360 175 L 0 175 Z" fill="url(#hillFront)"/>
+
+          <g fill="#065f46">
+            <polygon points="36,136 44,114 52,136"/>
+            <polygon points="54,132 61,115 68,132"/>
+            <polygon points="154,104 162,84 170,104"/>
+            <polygon points="170,102 177,86 184,102"/>
+            <polygon points="316,66 324,44 332,66"/>
+          </g>
+
+          <g class="elephant-group">
+            <ellipse cx="250" cy="126" rx="26" ry="5" fill="#022c22" opacity="0.35"/>
+            <rect x="230" y="103" width="9" height="22" rx="4" fill="#475569"/>
+            <rect x="252" y="103" width="9" height="22" rx="4" fill="#475569"/>
+            <path d="M 224 94 Q 216 100 218 108" stroke="#475569" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="246" cy="95" rx="24" ry="17" fill="#64748b"/>
+            <rect x="236" y="105" width="9" height="21" rx="4" fill="#64748b"/>
+            <rect x="258" y="105" width="9" height="21" rx="4" fill="#64748b"/>
+            <circle cx="268" cy="84" r="13.5" fill="#64748b"/>
+            <ellipse class="elephant-ear" cx="258" cy="84" rx="9" ry="12" fill="#475569"/>
+            <ellipse class="elephant-ear" cx="258" cy="84" rx="5.5" ry="8" fill="#94a3b8" opacity="0.5"/>
+            <circle cx="272" cy="81" r="1.8" fill="#0f172a"/>
+            <circle cx="272.6" cy="80.4" r="0.6" fill="#ffffff"/>
+            <path d="M 276 89 Q 285 92 287 86" stroke="#fef3c7" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+            <path class="elephant-trunk" d="M 278 86 Q 290 88 293 76 Q 294 70 289 69" stroke="#64748b" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+          </g>
+
+          <use href="#climbRoadPath" stroke="#1e293b" stroke-width="15" stroke-linecap="round" fill="none"/>
+          <use href="#climbRoadPath" stroke="#334155" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <use href="#climbRoadPath" stroke="#f8fafc" stroke-width="1.6" stroke-dasharray="6 6" stroke-linecap="round" fill="none" opacity="0.85"/>
+
+          <g>
+            <animateMotion dur="2.55s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#climbRoadPath"/>
+            </animateMotion>
+            <polygon points="15,-4 38,-12 38,4" fill="url(#headlightBeam)"/>
+            <ellipse cx="0" cy="2" rx="14" ry="2.5" fill="#0f172a" opacity="0.4"/>
+            <rect x="-15" y="-9" width="30" height="9" rx="3" fill="#f59e0b"/>
+            <path d="M -9 -9 L -5 -16 L 6 -16 L 10 -9 Z" fill="#fbbf24"/>
+            <path d="M -6.5 -9.5 L -3.8 -14.5 L 0 -14.5 L 0 -9.5 Z" fill="#e0f2fe"/>
+            <path d="M 1.5 -9.5 L 1.5 -14.5 L 5 -14.5 L 8 -9.5 Z" fill="#e0f2fe"/>
+            <circle cx="-14.5" cy="-5.5" r="1.5" fill="#ef4444"/>
+            <circle cx="14.5" cy="-5.5" r="1.6" fill="#fef08a"/>
+            <circle cx="-8.5" cy="0" r="3.6" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.2"/>
+            <circle cx="8.5" cy="0" r="3.6" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.2"/>
+          </g>
+        </svg>
+        <div class="flex items-center justify-between text-[11px] font-bold tracking-wider uppercase text-emerald-200/90 px-4 -mt-1">
+          <span>🚗 Kozhikode</span>
+          <span class="text-amber-300">Wayanad Hills 🐘</span>
+        </div>
+      </div>
+
+      <span class="intro-pop-1 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-amber-300 text-[11px] font-bold uppercase tracking-widest">
+        🌿 Dec 31, 2026 • 1-Day Trip &amp; NYE 2027
+      </span>
+
+      <h2 class="intro-pop-2 mt-3 text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+        Wayanad Day Trip &amp;<br/>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-300">Kozhikode NYE</span>
+      </h2>
+
+      <p id="intro-status-text" class="intro-pop-3 mt-2.5 text-xs sm:text-sm text-emerald-100/85">
+        Slow network detected • Buffering map &amp; trip photos…
+      </p>
+
+      <!-- Animated Progress Bar -->
+      <div class="intro-pop-3 mt-6 w-52 h-1.5 rounded-full bg-white/15 overflow-hidden">
+        <div class="intro-progress-fill h-full rounded-full bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- Sticky Navigation -->
   <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
@@ -77,32 +290,12 @@
         <span class="text-base sm:text-lg">Wayanad + Calicut NYE</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600">
-        <a href="#map-section" class="hover:text-emerald-700 transition-colors">Map</a>
-        <a href="#attractions-section" class="hover:text-emerald-700 transition-colors">Attractions</a>
-        <a href="#plan-section" class="hover:text-emerald-700 transition-colors">1-Day Plan</a>
-        <a href="#nye-section" class="hover:text-indigo-700 transition-colors font-semibold text-indigo-600">NYE Events</a>
-        <a href="#note-section" class="hover:text-emerald-700 transition-colors">Notes</a>
-      </nav>
-
       <div class="flex items-center gap-2.5">
         <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
           <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
           <span id="visited-counter">0 / 19 visited</span>
         </div>
-        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
-          <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
       </div>
-    </div>
-
-    <!-- Mobile Nav Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 py-3 space-y-1">
-      <a href="#map-section" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Interactive Map</a>
-      <a href="#attractions-section" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Attractions (19)</a>
-      <a href="#plan-section" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">1-Day Travel Plan</a>
-      <a href="#nye-section" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-semibold text-indigo-700 hover:bg-indigo-50">🎉 Kozhikode NYE Events</a>
-      <a href="#note-section" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Travel Note</a>
     </div>
   </header>
 
@@ -140,11 +333,93 @@
             <i data-lucide="sparkles" class="w-4 h-4"></i>
             Kozhikode NYE Events
           </a>
+          <button type="button" data-open-photo-drawer="true" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm shadow-lg shadow-amber-950/30 transition-colors">
+            <i data-lucide="camera" class="w-4 h-4"></i>
+            Upload Photos
+          </button>
+          <button type="button" data-open-ai-chat="true" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm shadow-lg shadow-teal-950/30 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            Trip AI Chat
+          </button>
           <a href="#map-section" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm backdrop-blur-sm transition-colors">
             <i data-lucide="map-pin" class="w-4 h-4"></i>
             Route Map
           </a>
         </div>
+      </div>
+
+      <!-- Top Highlighted Compact Travel Start Time Bar -->
+      <div id="start-time-box" class="scroll-mt-24 mt-5 max-w-3xl rounded-xl bg-gradient-to-r from-amber-400/20 via-emerald-500/25 to-teal-500/20 border-2 border-amber-300/90 px-3.5 py-2.5 shadow-xl shadow-emerald-950/35 backdrop-blur-md">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <div class="inline-flex items-center gap-1.5 mr-1">
+            <span class="w-7 h-7 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 shadow-sm">
+              <i data-lucide="clock" class="w-4 h-4"></i>
+            </span>
+            <span class="text-xs sm:text-sm font-extrabold text-white whitespace-nowrap">Travel Start Time</span>
+          </div>
+
+          <label for="trip-start-time" class="sr-only">Travel Start Time</label>
+          <input
+            type="time"
+            id="trip-start-time"
+            value=""
+            class="px-2.5 py-1.5 rounded-lg border-2 border-amber-300 bg-white text-xs sm:text-sm font-extrabold text-slate-950 shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-300"
+          />
+          <button
+            type="button"
+            id="apply-start-time-btn"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-sm transition-colors"
+          >
+            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+            Set
+          </button>
+          <button
+            type="button"
+            id="start-now-btn"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-emerald-950 text-xs font-extrabold shadow-sm transition-colors"
+          >
+            <i data-lucide="play" class="w-3 h-3"></i>
+            We started now
+          </button>
+          <button
+            type="button"
+            data-started-before="10"
+            class="px-2 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-emerald-200/50 text-[11px] font-bold text-emerald-50 transition-colors"
+          >
+            10m before
+          </button>
+          <button
+            type="button"
+            data-started-before="15"
+            class="px-2 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-emerald-200/50 text-[11px] font-bold text-emerald-50 transition-colors"
+          >
+            15m before
+          </button>
+          <button
+            type="button"
+            data-started-before="30"
+            class="px-2 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-emerald-200/50 text-[11px] font-bold text-emerald-50 transition-colors"
+          >
+            30m before
+          </button>
+          <button
+            type="button"
+            id="ghat-buffer-toggle"
+            class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-amber-200/60 text-[11px] font-bold text-amber-100 transition-colors"
+            aria-pressed="false"
+          >
+            <i data-lucide="traffic-cone" class="w-3 h-3 text-amber-300"></i>
+            <span>+30m Rush</span>
+          </button>
+          <button
+            type="button"
+            id="clear-start-time-btn"
+            class="hidden inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-rose-500/25 hover:bg-rose-500/40 border border-rose-300/60 text-[11px] font-bold text-rose-100 transition-colors"
+          >
+            Clear
+          </button>
+        </div>
+        <p id="start-time-status" class="text-[11px] text-amber-100/90 mt-1.5 leading-snug">Add your start time or tap "We started now" on any spot to auto-calculate remaining times.</p>
       </div>
 
       <!-- Quick Stats Strip -->
@@ -170,7 +445,6 @@
   </section>
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-14">
-
     <!-- Interactive Map Section -->
     <section id="map-section" class="scroll-mt-20">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
@@ -286,6 +560,17 @@
         <p class="text-sm text-slate-600 mt-1">Leave Kozhikode early, cover Wayanad's top scenic spots by afternoon, and return to Kozhikode by evening for night hangouts and New Year's Eve celebrations.</p>
       </div>
 
+      <!-- Synced Travel Start Time Summary (controlled from top banner) -->
+      <div class="mb-5 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-medium text-emerald-950">
+          <i data-lucide="clock" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+          <span id="plan-start-summary">No start time added yet — enter your departure time at the top of the page to see exact reaching times.</span>
+        </div>
+        <a href="#start-time-box" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-colors">
+          Change Start Time ↑
+        </a>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5" id="itinerary-grid"></div>
     </section>
 
@@ -303,6 +588,33 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="nye-events-grid"></div>
+      </div>
+    </section>
+
+    <!-- Live Road, Traffic & Closed Spots News Section -->
+    <section id="alerts-section" class="scroll-mt-20">
+      <div class="rounded-3xl bg-white border border-rose-200/90 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-rose-700 via-red-700 to-amber-700 text-white p-5 sm:p-7">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-amber-100 text-xs font-bold uppercase tracking-wider">
+                🚨 Live Travel Advisory • Dec 31, 2026
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold mt-2 tracking-tight">Wayanad–Kozhikode Road, Traffic &amp; Closure News</h2>
+              <p class="text-sm text-rose-100 mt-1 max-w-2xl">Latest police traffic restrictions, ghat road updates, and closed or capped tourist spots to check before driving today.</p>
+            </div>
+            <div class="flex flex-wrap gap-2" id="alert-filter-bar">
+              <button type="button" data-alert-filter="all" class="alert-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-rose-800 shadow-sm transition-colors">All Alerts (7)</button>
+              <button type="button" data-alert-filter="roads" class="alert-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/15 text-white hover:bg-white/25 transition-colors">Ghat &amp; Roads</button>
+              <button type="button" data-alert-filter="kozhikode" class="alert-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/15 text-white hover:bg-white/25 transition-colors">Kozhikode NYE</button>
+              <button type="button" data-alert-filter="spots" class="alert-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/15 text-white hover:bg-white/25 transition-colors">Closed / Capped Spots</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-7">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="alerts-grid"></div>
+        </div>
       </div>
     </section>
 
@@ -349,6 +661,10 @@
           <span id="modal-emoji" class="text-2xl"></span>
         </div>
         <p id="modal-desc" class="mt-3 text-sm text-slate-600 leading-relaxed"></p>
+        <div class="mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-100 text-xs text-slate-700 leading-relaxed">
+          <span class="font-bold text-emerald-800">★ Speciality:</span>
+          <span id="modal-speciality"></span>
+        </div>
         <div class="mt-3 text-xs text-slate-400 font-mono" id="modal-coords"></div>
 
         <div class="mt-5 flex flex-wrap gap-2.5">
@@ -361,6 +677,176 @@
             Google Maps
           </a>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating LEFT-Side Compact Photo Upload Button -->
+  <div class="fixed left-4 bottom-5 z-40" id="floating-photo-wrap">
+    <button
+      type="button"
+      id="photo-drawer-toggle-btn"
+      class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-bold shadow-lg shadow-amber-600/35 ring-2 ring-white/95 transition-all hover:scale-105"
+      aria-label="Open Compact Trip Photo Uploader"
+      aria-expanded="false"
+      aria-controls="photo-drawer"
+    >
+      <i data-lucide="camera" class="w-4 h-4 shrink-0"></i>
+      <span>Upload Photos</span>
+      <span id="photo-count-badge" class="px-1.5 py-0.5 rounded-full bg-white/25 text-[10px] font-extrabold">0</span>
+    </button>
+  </div>
+
+  <!-- Compact LEFT-Side Photo Upload & Gallery Drawer -->
+  <div
+    id="photo-drawer"
+    class="hidden fixed left-4 bottom-20 z-50 w-[calc(100vw-2rem)] sm:w-80 max-h-[72vh] bg-white rounded-2xl shadow-2xl border border-amber-200 flex flex-col overflow-hidden"
+    role="dialog"
+    aria-label="Trip Photo Upload and Gallery"
+  >
+    <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-2">
+        <i data-lucide="camera" class="w-4 h-4 shrink-0"></i>
+        <div>
+          <h3 class="text-sm font-bold leading-tight">Trip Photo Upload</h3>
+          <p class="text-[11px] text-amber-50">Tag &amp; save Dec 31 memories</p>
+        </div>
+      </div>
+      <button type="button" id="photo-drawer-close-btn" aria-label="Close photo uploader" class="p-1.5 rounded-lg hover:bg-white/20 text-white transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <div class="p-3.5 space-y-3 overflow-y-auto flex-1">
+      <div class="space-y-2">
+        <select id="photo-spot-select" aria-label="Tag location or spot" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white">
+          <option value="General Trip">🌿 General Wayanad–Kozhikode Trip</option>
+        </select>
+        <input
+          id="photo-caption-input"
+          type="text"
+          maxlength="100"
+          placeholder="Optional caption (e.g. Lakkidi mist!)"
+          class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
+        />
+      </div>
+
+      <div
+        id="photo-dropzone"
+        class="rounded-xl border-2 border-dashed border-amber-400 bg-amber-50/70 hover:bg-amber-50 transition-colors p-3.5 text-center cursor-pointer"
+      >
+        <input id="photo-file-input" type="file" accept="image/*" multiple class="hidden" />
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition-colors">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+          Choose / Drop Photos
+        </div>
+        <p class="text-[11px] text-slate-500 mt-1.5">JPG, PNG, WebP • Saved in browser</p>
+      </div>
+
+      <div class="pt-1 border-t border-slate-100">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-bold text-slate-700">Saved Photos</span>
+          <button type="button" id="clear-photos-btn" class="hidden text-[11px] font-semibold text-rose-600 hover:text-rose-800">Clear All</button>
+        </div>
+        <div id="user-photos-empty" class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 text-center text-[11px] text-slate-500">
+          No photos yet. Upload your first trip snap above!
+        </div>
+        <div id="user-photos-grid" class="grid grid-cols-2 gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating RIGHT-Side Sticky Buttons (Road Alerts + AI Chat) -->
+  <div class="fixed right-4 bottom-5 z-40 flex flex-col items-end gap-2.5" id="floating-actions">
+    <a
+      href="#alerts-section"
+      id="floating-alerts-btn"
+      class="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700 text-white text-xs sm:text-sm font-bold shadow-xl shadow-rose-600/40 ring-2 ring-white/95 transition-all hover:scale-105"
+      aria-label="Jump to Road and Traffic Alerts"
+    >
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-300 opacity-85"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-300"></span>
+      </span>
+      <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i>
+      <span>Road Alerts</span>
+      <span class="px-1.5 py-0.5 rounded-full bg-white/25 text-[10px] font-extrabold">7</span>
+    </a>
+
+    <button
+      type="button"
+      id="ai-chat-toggle-btn"
+      class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-700/35 ring-2 ring-white/95 transition-all hover:scale-105"
+      aria-label="Open Wayanad and Kozhikode AI Travel Assistant"
+      aria-expanded="false"
+      aria-controls="ai-chat-panel"
+    >
+      <i data-lucide="sparkles" class="w-4 h-4 shrink-0 text-amber-200"></i>
+      <span>Trip AI Chat</span>
+    </button>
+  </div>
+
+  <!-- AI Travel Assistant Chat Panel (Right Side) -->
+  <div
+    id="ai-chat-panel"
+    class="hidden fixed right-4 bottom-28 z-50 w-[calc(100vw-2rem)] sm:w-96 max-h-[72vh] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden"
+    role="dialog"
+    aria-label="Wayanad and Kozhikode Trip AI Assistant"
+  >
+    <div class="bg-gradient-to-r from-emerald-800 via-teal-800 to-indigo-900 text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+        </span>
+        <div>
+          <h3 class="text-sm font-bold leading-tight">Wayanad &amp; Calicut Trip AI</h3>
+          <p class="text-[11px] text-emerald-100/90">Ask about routes, spots, specialities &amp; Dec 31 traffic</p>
+        </div>
+      </div>
+      <button type="button" id="ai-chat-close-btn" aria-label="Close Trip AI Chat" class="p-1.5 rounded-lg hover:bg-white/15 text-white/90 transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50/70 text-xs sm:text-sm"></div>
+
+    <div class="px-3 py-2 bg-white border-t border-slate-100 flex flex-wrap gap-1.5 shrink-0" id="ai-quick-prompts">
+      <button type="button" data-ai-prompt="What are today's road and traffic alerts?" class="ai-chip px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-[11px] font-semibold transition-colors">🚨 Traffic alerts</button>
+      <button type="button" data-ai-prompt="Which spots are closed or capped today?" class="ai-chip px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-[11px] font-semibold transition-colors">🚫 Closed spots</button>
+      <button type="button" data-ai-prompt="What is the best 1-day route from Kozhikode?" class="ai-chip px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-semibold transition-colors">🗓️ 1-Day route</button>
+      <button type="button" data-ai-prompt="Tell me about Kozhikode NYE events and beach rules" class="ai-chip px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[11px] font-semibold transition-colors">🎉 NYE &amp; beach</button>
+    </div>
+
+    <form id="ai-chat-form" class="p-2.5 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
+      <input
+        id="ai-chat-input"
+        type="text"
+        placeholder="Ask about any spot, route, or traffic..."
+        autocomplete="off"
+        class="flex-1 px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white"
+      />
+      <button type="submit" aria-label="Send message" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold inline-flex items-center gap-1 transition-colors shrink-0">
+        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="photo-lightbox" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Uploaded photo preview">
+    <div class="relative max-w-3xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl">
+      <button type="button" id="lightbox-close-btn" aria-label="Close photo preview" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-slate-950/70 hover:bg-slate-950 text-white flex items-center justify-center transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="Uploaded trip memory" class="w-full max-h-[72vh] object-contain bg-slate-950" />
+      <div class="p-4 flex flex-wrap items-center justify-between gap-2 bg-white">
+        <div>
+          <span id="lightbox-spot" class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold"></span>
+          <p id="lightbox-caption" class="text-sm text-slate-700 font-medium mt-1"></p>
+        </div>
+        <a id="lightbox-download" href="#" download="wayanad-trip-photo.jpg" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-colors">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          Download
+        </a>
       </div>
     </div>
   </div>
@@ -383,6 +869,7 @@
       // PART 1: KOZHIKODE -> WAYANAD
       {
         id: 'thamarassery-churam',
+        speciality: '14 km Western Ghats mountain pass on NH 766 featuring 9 dramatic hairpin bends climbing from Adivaram up to Lakkidi.',
         num: 1,
         part: 'part1',
         partLabel: 'Part 1 • On the Way',
@@ -397,6 +884,7 @@
       },
       {
         id: 'lakkidi-viewpoint',
+        speciality: 'Gateway to Wayanad atop the 9th hairpin bend, known for sweeping valley mist, deep gorges, and panoramic Western Ghats views.',
         num: 2,
         part: 'part1',
         partLabel: 'Part 1 • On the Way',
@@ -411,6 +899,7 @@
       },
       {
         id: 'chain-tree',
+        speciality: 'Roadside ficus tree wrapped in an iron chain tied to the 18th-century legend of Paniya tribal guide Karinthandan, who showed the British the ghat route.',
         num: 3,
         part: 'part1',
         partLabel: 'Part 1 • On the Way',
@@ -425,6 +914,7 @@
       },
       {
         id: 'pookode-lake',
+        speciality: 'Natural perennial freshwater lake at 770 m shaped like the map of India from above, home to blue water lilies and the endemic Pethia pookodensis fish.',
         num: 4,
         part: 'part1',
         partLabel: 'Part 1 • On the Way',
@@ -439,6 +929,7 @@
       },
       {
         id: 'honey-museum',
+        speciality: 'Dedicated beekeeping museum in Vythiri with live demonstrations, tribal honey-gathering heritage, and tastings of diverse Western Ghats forest honeys.',
         num: 5,
         part: 'part1',
         partLabel: 'Part 1 • On the Way',
@@ -455,6 +946,7 @@
       // PART 2: AFTER REACHING WAYANAD
       {
         id: 'banasura-sagar-dam',
+        speciality: 'India\'s largest earthen dam (second largest in Asia), built of massive stone stacks beneath Banasura Hill and home to India\'s first floating solar plant.',
         num: 1,
         part: 'part2',
         partLabel: 'Part 2 • Wayanad',
@@ -469,6 +961,7 @@
       },
       {
         id: '900-kandi',
+        speciality: 'South India\'s first glass skywalk perched about 100 ft above the Thollayiram Kandi forest canopy, reached by an off-road 4x4 jeep ride.',
         num: 2,
         part: 'part2',
         partLabel: 'Part 2 • Wayanad',
@@ -483,6 +976,7 @@
       },
       {
         id: 'soochipara-waterfalls',
+        speciality: 'Also called Sentinel Rock Waterfalls—a 200 m three-tier cascade named after its needle-shaped rock face, with a natural pool at the base.',
         num: 3,
         part: 'part2',
         partLabel: 'Part 2 • Wayanad',
@@ -496,21 +990,23 @@
         fallback: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsHJlz2EBf5SiQg2nDp5w1UOGxAZr-sWKQnNdq-TD0RjrPClQy2TG7x4wN&s=10'
       },
       {
-        id: 'en-ooru',
+        id: 'kuruva-island',
+        speciality: 'A 950-acre uninhabited river-delta island cluster on the Kabini River reached only by bamboo raft, home to rare orchids, medicinal herbs, and birds like the Malabar trogon (open Oct–May, closed Mondays).',
         num: 4,
         part: 'part2',
         partLabel: 'Part 2 • Wayanad',
-        name: 'En Ooru Tribal Heritage Village',
-        subtitle: 'Kerala\'s First Tribal Heritage Village – Traditional Huts, Crafts & Hilltop Views',
-        emoji: '🛖',
-        area: 'Pookode, Vythiri (near Pookode Lake)',
-        lat: 11.5291,
-        lng: 76.0161,
-        image: 'https://www.keralatourism.org/images/enchanting_kerala/large/en_ooru_tribal_heritage_village20221206093016_1251_1.jpg',
-        fallback: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyM6i2Ape1Ai0_v2CqdouXJzG04kEsP2rcgSYmpAzU37x2SQWNvOifgHM&s=10'
+        name: 'Kuruva Island (Kuruvadweep)',
+        subtitle: 'Protected River Delta Island, Bamboo Rafting & Evergreen Forest Trails',
+        emoji: '🏝️',
+        area: 'Kabini River, near Mananthavady',
+        lat: 11.8216,
+        lng: 76.0921,
+        image: 'https://www.sreestours.com/wp-content/uploads/2026/03/Kuruva-Island.jpg',
+        fallback: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXVZODB1OAtGBLSAnFZy3HNX401FrT-nS-QtsNhMUMfZ2VW1r9owN9BvIG&s=10'
       },
       {
         id: 'muthanga-sanctuary',
+        speciality: 'Kerala\'s second-largest wildlife sanctuary (344 sq km) inside the Nilgiri Biosphere Reserve and a Project Elephant site famous for wild elephant and deer sightings.',
         num: 5,
         part: 'part2',
         partLabel: 'Part 2 • Wayanad',
@@ -525,6 +1021,7 @@
       },
       {
         id: 'kurumbalakotta',
+        speciality: 'A 991 m central Wayanad monolith hillock renowned for 360° hilltop panoramas and the morning sea-of-clouds view over the valleys.',
         num: 6,
         part: 'part2',
         partLabel: 'Part 2 • Wayanad',
@@ -539,6 +1036,7 @@
       },
       {
         id: 'karlad-lake',
+        speciality: 'Kerala\'s third-largest freshwater lake and DTPC Wayanad Adventure Camp hub offering ziplining, kayaking, rock climbing, zorbing, and boating.',
         num: 7,
         part: 'part2',
         partLabel: 'Part 2 • Wayanad',
@@ -553,6 +1051,7 @@
       },
       {
         id: 'meenmutty-waterfalls',
+        speciality: 'Wayanad\'s largest waterfall—a dramatic 300 m (1,000 ft) three-tier cascade on the Banasura hills reached via a scenic trail through lush tea plantations.',
         num: 8,
         part: 'part2',
         partLabel: 'Part 2 • Wayanad',
@@ -567,6 +1066,7 @@
       },
       {
         id: 'phantom-rock',
+        speciality: 'Naturally weathered rock formation at ~2,600 ft on Cheengeri Mala whose distinct silhouette resembles a human skull overlooking Ambalavayal.',
         num: 9,
         part: 'part2',
         partLabel: 'Part 2 • Wayanad',
@@ -581,6 +1081,7 @@
       },
       {
         id: 'karapuzha-dam',
+        speciality: 'One of India\'s largest earthen irrigation dams paired with a lakeside landscaped garden, watchtower, children\'s park, and zipline & giant-swing adventure rides.',
         num: 10,
         part: 'part2',
         partLabel: 'Part 2 • Wayanad',
@@ -597,6 +1098,7 @@
       // PART 3: KOZHIKODE NIGHT ATTRACTIONS (TOMORROW EVENING & NIGHT)
       {
         id: 'kozhikode-beach',
+        speciality: 'Historic Arabian Sea promenade lined with century-old ruined sea piers, an old lighthouse, and iconic late-night Malabar stalls serving Kallummakaya (mussels) and seafood.',
         num: 1,
         part: 'night',
         partLabel: 'Kozhikode • Night',
@@ -611,6 +1113,7 @@
       },
       {
         id: 'mananchira-square',
+        speciality: 'Heritage park surrounding the historic Mananchira freshwater tank in the heart of Kozhikode, glowing with special Christmas & New Year thematic lighting (26 Dec – 3 Jan).',
         num: 2,
         part: 'night',
         partLabel: 'Kozhikode • Night',
@@ -625,6 +1128,7 @@
       },
       {
         id: 'sm-street',
+        speciality: 'Historic \'Sweetmeat Street\' pedestrian bazaar famous for colourful Kozhikodan Halwa in dozens of flavours, crisp banana chips, and bustling evening shopping.',
         num: 3,
         part: 'night',
         partLabel: 'Kozhikode • Night',
@@ -639,6 +1143,7 @@
       },
       {
         id: 'beypore-beach',
+        speciality: 'Breezy 1 km stone breakwater jutting where the Chaliyar River meets the Arabian Sea, next to Beypore\'s centuries-old handcrafted Uru wooden dhow boatyards.',
         num: 4,
         part: 'night',
         partLabel: 'Kozhikode • Night',
@@ -653,42 +1158,132 @@
       }
     ];
 
+    const SPOT_ETA_OFFSETS = {
+      'thamarassery-churam': 90,
+      'lakkidi-viewpoint': 125,
+      'chain-tree': 135,
+      'pookode-lake': 160,
+      'honey-museum': 225,
+      'banasura-sagar-dam': 300,
+      'karlad-lake': 315,
+      'meenmutty-waterfalls': 330,
+      'kurumbalakotta': 305,
+      'karapuzha-dam': 310,
+      '900-kandi': 325,
+      'soochipara-waterfalls': 340,
+      'phantom-rock': 335,
+      'kuruva-island': 360,
+      'muthanga-sanctuary': 375,
+      'sm-street': 750,
+      'mananchira-square': 780,
+      'kozhikode-beach': 810,
+      'beypore-beach': 840
+    };
+
+    function parseStartMinutes(timeStr) {
+      const parts = String(timeStr || '06:00').split(':');
+      const h = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10);
+      if (isNaN(h) || isNaN(m)) return 360;
+      return h * 60 + m;
+    }
+
+    function formatClockTime(totalMins) {
+      const norm = ((totalMins % 1440) + 1440) % 1440;
+      const h24 = Math.floor(norm / 60);
+      const mins = norm % 60;
+      const suffix = h24 >= 12 ? 'PM' : 'AM';
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      return `${h12}:${String(mins).padStart(2, '0')} ${suffix}`;
+    }
+
+    function getSpotOffset(spotId) {
+      if (spotId === 'kozhikode') return 0;
+      return SPOT_ETA_OFFSETS[spotId] ?? 180;
+    }
+
+    function getSpotLabelById(spotId) {
+      if (spotId === 'kozhikode') return 'Kozhikode Start';
+      const found = ATTRACTIONS.find((a) => a.id === spotId);
+      return found ? found.name : spotId;
+    }
+
+    function hasActiveTiming() {
+      return Boolean((state.anchorSpotId && state.anchorTimeMinutes !== null) || state.startTime);
+    }
+
+    function getSpotEtaMinutes(spotId) {
+      const offset = getSpotOffset(spotId);
+      if (state.anchorSpotId && state.anchorTimeMinutes !== null) {
+        const anchorOffset = getSpotOffset(state.anchorSpotId);
+        const delta = offset - anchorOffset;
+        const buffer = (state.ghatBuffer && delta > 0) ? 30 : 0;
+        return state.anchorTimeMinutes + delta + buffer;
+      }
+      if (!state.startTime) return null;
+      const base = parseStartMinutes(state.startTime);
+      const buffer = (state.ghatBuffer && offset > 0) ? 30 : 0;
+      return base + offset + buffer;
+    }
+
+    function formatOffsetDuration(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h === 0) return `+${m}m`;
+      return m === 0 ? `+${h}h` : `+${h}h ${m}m`;
+    }
+
+    function getSpotEtaWarning(spotId, etaMins) {
+      if (spotId === 'kuruva-island' && etaMins >= 15 * 60) return '⚠️ Last raft 3:30 PM';
+      if (spotId === 'soochipara-waterfalls' && etaMins >= 16 * 60 + 15) return '⚠️ Closes 4:30 PM';
+      if ((spotId === 'pookode-lake' || spotId === 'banasura-sagar-dam' || spotId === 'meenmutty-waterfalls' || spotId === 'phantom-rock') && etaMins >= 16 * 60 + 45) return '⚠️ Closes 5:00 PM';
+      if (spotId === 'kozhikode-beach' && etaMins >= 17 * 60) return '🚨 No cars after 5 PM';
+      if (spotId === 'sm-street' && etaMins >= 21 * 60) return '⚠️ Best before 9:30 PM';
+      return '';
+    }
+
     const SUGGESTED_PLAN = [
       {
         phase: 'Morning',
-        badge: '6:30 AM – 12:30 PM • Wayanad Ascent',
+        subtitle: 'Wayanad Ascent',
+        startOffset: 0,
+        endOffset: 300,
         icon: 'sunrise',
         accent: 'bg-emerald-50 text-emerald-700 border-emerald-200',
         steps: [
-          { label: 'Start early from Kozhikode (NH 766)', refId: 'kozhikode' },
-          { label: 'Drive up Thamarassery Churam (9 Hairpin Bends)', refId: 'thamarassery-churam' },
-          { label: 'Lakkidi Viewpoint & Chain Tree', refId: 'lakkidi-viewpoint' },
-          { label: 'Boating at Pookode Lake', refId: 'pookode-lake' },
-          { label: 'Quick tasting stop at Honey Museum', refId: 'honey-museum' }
+          { label: 'Start from Kozhikode (NH 766)', refId: 'kozhikode', offsetMin: 0 },
+          { label: 'Drive up Thamarassery Churam (9 Hairpin Bends)', refId: 'thamarassery-churam', offsetMin: 90 },
+          { label: 'Lakkidi Viewpoint & Chain Tree', refId: 'lakkidi-viewpoint', offsetMin: 125 },
+          { label: 'Boating at Pookode Lake', refId: 'pookode-lake', offsetMin: 160 },
+          { label: 'Quick tasting stop at Honey Museum', refId: 'honey-museum', offsetMin: 225 }
         ]
       },
       {
         phase: 'Afternoon & Return',
-        badge: '12:30 PM – 6:30 PM • Dam & Drive Back',
+        subtitle: 'Dam & Drive Back',
+        startOffset: 270,
+        endOffset: 720,
         icon: 'sun',
         accent: 'bg-teal-50 text-teal-700 border-teal-200',
         steps: [
-          { label: 'Lunch in Vythiri / Kalpetta', refId: null },
-          { label: 'Banasura Sagar Dam (or Karlad Lake nearby)', refId: 'banasura-sagar-dam' },
-          { label: 'Start descent down Thamarassery Churam by 4:30 PM', refId: 'thamarassery-churam' },
-          { label: 'Arrive back in Kozhikode by evening', refId: 'kozhikode' }
+          { label: 'Lunch in Vythiri / Kalpetta', refId: null, offsetMin: 270 },
+          { label: 'Banasura Sagar Dam (or Karlad Lake / Karapuzha Dam)', refId: 'banasura-sagar-dam', offsetMin: 330 },
+          { label: 'Start descent down Thamarassery Churam', refId: 'thamarassery-churam', offsetMin: 570 },
+          { label: 'Arrive back in Kozhikode', refId: 'kozhikode', offsetMin: 720 }
         ]
       },
       {
         phase: 'Evening & NYE Night',
-        badge: '6:30 PM – Midnight • Kozhikode 2027',
+        subtitle: 'Kozhikode 2027',
+        startOffset: 750,
+        endOffset: null,
         icon: 'sparkles',
         accent: 'bg-indigo-50 text-indigo-700 border-indigo-200',
         steps: [
-          { label: 'Mananchira Square Festive Lights & SM Street Halwa', refId: 'mananchira-square' },
-          { label: 'Kozhikode Beach night walk & seafood snacks', refId: 'kozhikode-beach' },
-          { label: 'Join a Kozhikode NYE 2027 Countdown Event', refId: null },
-          { label: 'Welcome 2027 at midnight!', refId: null }
+          { label: 'Mananchira Square Festive Lights & SM Street Halwa', refId: 'mananchira-square', offsetMin: 750 },
+          { label: 'Kozhikode Beach night walk & seafood snacks', refId: 'kozhikode-beach', offsetMin: 810 },
+          { label: 'Join a Kozhikode NYE 2027 Countdown Event', refId: null, offsetMin: 870 },
+          { label: 'Welcome 2027 at midnight!', refId: null, fixedTime: '12:00 AM' }
         ]
       }
     ];
@@ -778,6 +1373,11 @@
       filter: 'all',
       search: '',
       mapLayer: 'all',
+      alertFilter: 'all',
+      startTime: '',
+      anchorSpotId: '',
+      anchorTimeMinutes: null,
+      ghatBuffer: false,
       basemap: 'topo',
       visited: new Set(),
       selectedId: null
@@ -1019,7 +1619,7 @@
         if (state.filter === 'night' && item.part !== 'night') return false;
         if (state.filter === 'visited' && !state.visited.has(item.id)) return false;
         if (q) {
-          const hay = `${item.name} ${item.subtitle} ${item.area} ${item.partLabel}`.toLowerCase();
+          const hay = `${item.name} ${item.subtitle} ${item.speciality} ${item.area} ${item.partLabel}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1075,6 +1675,37 @@
                   <i data-lucide="map-pin" class="w-3.5 h-3.5 ${item.part === 'night' ? 'text-indigo-600' : 'text-emerald-600'} shrink-0"></i>
                   <span>${item.area}</span>
                 </p>
+                <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                  ${(() => {
+                    const eta = getSpotEtaMinutes(item.id);
+                    const isAnchor = state.anchorSpotId === item.id && state.anchorTimeMinutes !== null;
+                    const anchorOff = state.anchorSpotId ? getSpotOffset(state.anchorSpotId) : null;
+                    const isPassed = anchorOff !== null && getSpotOffset(item.id) < anchorOff;
+                    const beforePills = isAnchor
+                      ? `<button type="button" data-started-before="10" data-spot-id="${item.id}" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 transition-colors">10m before</button><button type="button" data-started-before="15" data-spot-id="${item.id}" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 transition-colors">15m before</button><button type="button" data-started-before="30" data-spot-id="${item.id}" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 transition-colors">30m before</button>`
+                      : '';
+                    const hereBtn = isAnchor
+                      ? `<button type="button" data-here-now="${item.id}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-400 text-slate-950 shadow-sm"><i data-lucide="navigation" class="w-3 h-3 shrink-0"></i>Started (${formatClockTime(state.anchorTimeMinutes)})</button>${beforePills}`
+                      : `<button type="button" data-here-now="${item.id}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 hover:bg-amber-200 text-amber-900 border border-amber-300/80 transition-colors"><i data-lucide="navigation" class="w-3 h-3 shrink-0"></i>We started now</button>`;
+
+                    if (eta === null) {
+                      const off = getSpotOffset(item.id) + (state.ghatBuffer ? 30 : 0);
+                      return `<a href="#start-time-box" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-900 transition-colors"><i data-lucide="clock" class="w-3 h-3 shrink-0"></i>${formatOffsetDuration(off)} from start</a>${hereBtn}`;
+                    }
+                    if (isAnchor) {
+                      return hereBtn;
+                    }
+                    const warn = isPassed ? '' : getSpotEtaWarning(item.id, eta);
+                    const badgeCls = isPassed
+                      ? 'bg-slate-100 text-slate-500'
+                      : (item.part === 'night' ? 'bg-indigo-100 text-indigo-900' : 'bg-emerald-100 text-emerald-900');
+                    const etaLabel = isPassed ? `Earlier ~${formatClockTime(eta)}` : `Reach ~${formatClockTime(eta)}`;
+                    return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeCls}"><i data-lucide="clock" class="w-3 h-3 shrink-0"></i>${etaLabel}</span>${hereBtn}${warn ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">${warn}</span>` : ''}`;
+                  })()}
+                </div>
+                <div class="mt-2.5 p-2.5 rounded-xl ${item.part === 'night' ? 'bg-indigo-50/70 border border-indigo-100' : 'bg-emerald-50/70 border border-emerald-100'} text-xs leading-relaxed text-slate-700">
+                  <span class="font-bold ${item.part === 'night' ? 'text-indigo-800' : 'text-emerald-800'}">★ Speciality:</span> ${item.speciality}
+                </div>
 
                 <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2 mt-auto">
                   <button
@@ -1109,21 +1740,62 @@
 
     function renderItinerary() {
       const container = document.getElementById('itinerary-grid');
+      const hasAnchor = Boolean(state.anchorSpotId && state.anchorTimeMinutes !== null);
+      const hasTiming = hasActiveTiming();
+      const anchorOff = hasAnchor ? getSpotOffset(state.anchorSpotId) : 0;
+      const base = hasAnchor
+        ? (state.anchorTimeMinutes - anchorOff)
+        : (state.startTime ? parseStartMinutes(state.startTime) : 0);
+      const buffer = state.ghatBuffer ? 30 : 0;
+
+      function calcStepMinutes(offsetMin) {
+        if (hasAnchor) {
+          const delta = offsetMin - anchorOff;
+          return state.anchorTimeMinutes + delta + (delta > 0 ? buffer : 0);
+        }
+        return base + offsetMin + (offsetMin > 0 ? buffer : 0);
+      }
+
       container.innerHTML = SUGGESTED_PLAN.map((block) => {
+        const dynamicBadge = hasTiming
+          ? `${formatClockTime(calcStepMinutes(block.startOffset))} – ${block.endOffset !== null ? formatClockTime(calcStepMinutes(block.endOffset)) : 'Midnight'} • ${block.subtitle}`
+          : `Add start time or tap We started now • ${block.subtitle}`;
+
         const stepsHtml = block.steps.map((step, idx) => {
           const isVisited = step.refId && state.visited.has(step.refId);
+          const isAnchorStep = hasAnchor && step.refId === state.anchorSpotId;
+          const stepTime = step.fixedTime
+            ? step.fixedTime
+            : hasTiming
+              ? formatClockTime(calcStepMinutes(step.offsetMin))
+              : (step.offsetMin === 0 ? 'Start' : formatOffsetDuration(step.offsetMin + buffer));
           return `
-            <li class="flex items-start justify-between gap-2 py-2.5 ${idx > 0 ? 'border-t border-slate-100' : ''}">
+            <li class="flex items-start justify-between gap-2 py-2.5 ${idx > 0 ? 'border-t border-slate-100' : ''} ${isAnchorStep ? 'bg-amber-50/70 -mx-2 px-2 rounded-lg' : ''}">
               <div class="flex items-start gap-2.5">
-                <span class="mt-0.5 w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 ${isVisited ? 'bg-amber-500 text-white' : 'bg-emerald-100 text-emerald-800'}">
-                  ${isVisited ? '✓' : idx + 1}
+                <span class="mt-0.5 w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 ${isAnchorStep ? 'bg-amber-400 text-slate-950' : (isVisited ? 'bg-amber-500 text-white' : 'bg-emerald-100 text-emerald-800')}">
+                  ${isAnchorStep ? '📍' : (isVisited ? '✓' : idx + 1)}
                 </span>
-                <span class="text-sm ${isVisited ? 'text-slate-500 line-through' : 'text-slate-800 font-medium'}">${step.label}</span>
+                <div>
+                  <span class="inline-block px-1.5 py-0.5 rounded ${isAnchorStep ? 'bg-amber-400 text-slate-950' : 'bg-slate-100 text-emerald-800'} text-[11px] font-bold mr-1.5">${isAnchorStep ? 'Started ' + stepTime : stepTime}</span>
+                  <span class="text-sm ${isVisited && !isAnchorStep ? 'text-slate-500 line-through' : 'text-slate-800 font-medium'}">${step.label}</span>
+                  ${isAnchorStep ? `
+                    <div class="mt-1.5 flex flex-wrap items-center gap-1">
+                      <button type="button" data-started-before="10" data-spot-id="${step.refId}" class="px-1.5 py-0.5 rounded bg-white hover:bg-emerald-50 border border-emerald-200 text-[10px] font-bold text-emerald-900">10m before</button>
+                      <button type="button" data-started-before="15" data-spot-id="${step.refId}" class="px-1.5 py-0.5 rounded bg-white hover:bg-emerald-50 border border-emerald-200 text-[10px] font-bold text-emerald-900">15m before</button>
+                      <button type="button" data-started-before="30" data-spot-id="${step.refId}" class="px-1.5 py-0.5 rounded bg-white hover:bg-emerald-50 border border-emerald-200 text-[10px] font-bold text-emerald-900">30m before</button>
+                    </div>
+                  ` : ''}
+                </div>
               </div>
               ${step.refId ? `
-                <button type="button" data-focus-map="${step.refId}" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 shrink-0 px-2 py-0.5 rounded-md hover:bg-emerald-50">
-                  Map
-                </button>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" data-here-now="${step.refId}" class="text-[11px] font-bold px-2 py-0.5 rounded-md transition-colors ${isAnchorStep ? 'bg-amber-400 text-slate-950' : 'bg-amber-50 hover:bg-amber-200 text-amber-900 border border-amber-200'}">
+                    ${isAnchorStep ? 'Started' : 'We started now'}
+                  </button>
+                  <button type="button" data-focus-map="${step.refId}" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 px-1.5 py-0.5 rounded-md hover:bg-emerald-50">
+                    Map
+                  </button>
+                </div>
               ` : ''}
             </li>
           `;
@@ -1138,7 +1810,7 @@
                 </span>
                 <div>
                   <h3 class="font-bold text-slate-900 text-base">${block.phase}</h3>
-                  <div class="text-xs text-slate-500">${block.badge}</div>
+                  <div class="text-xs text-slate-500">${dynamicBadge}</div>
                 </div>
               </div>
             </div>
@@ -1193,6 +1865,123 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    const ROAD_ALERTS = [
+      {
+        id: 'thamarassery-nye-ban',
+        category: 'roads',
+        severity: 'high',
+        badge: '🔴 Police Curb • Dec 31',
+        title: 'Thamarassery Churam (NH 766): No Parking, No Gathering & 8 PM Shop Closure',
+        summary: 'Kozhikode Police have banned roadside vehicle parking, gatherings, and music/celebrations along Thamarassery Churam from Dec 31 morning until midnight. All shops on the ghat road must close by 8:00 PM. Heavy goods vehicles remain banned from 6:00 AM to 10:00 PM.',
+        action: 'Do not stop on hairpin bends; park only at designated viewpoint bays and start descending before 4:30 PM.',
+        date: 'Updated Dec 30, 2026'
+      },
+      {
+        id: 'kozhikode-beach-ban',
+        category: 'kozhikode',
+        severity: 'high',
+        badge: '🔴 Closed to Vehicles • 5 PM',
+        title: 'Kozhikode Beach Vehicle Ban After 5:00 PM & Crane Towing Alert',
+        summary: 'No vehicles will be allowed into Kozhikode Beach after 5:00 PM on Dec 31. Parking is completely banned between Sea Queen Junction and Gandhi Road Junction—illegally parked vehicles anywhere in the city will be towed by police cranes (fine + crane fee).',
+        action: 'Use designated parking zones at Beach, Mananchira, and SM Street; police require NYE crowds to disperse by 1:00 AM.',
+        date: 'Updated Dec 30, 2026'
+      },
+      {
+        id: 'kozhikode-diversions',
+        category: 'kozhikode',
+        severity: 'medium',
+        badge: '🟠 City Traffic Curbs',
+        title: 'Kozhikode City Road Regulations & CCTV Surveillance Tonight',
+        summary: 'Strict traffic regulations apply across Francis Road, PT Usha Road, Devar Junction, Second Gate, CH Flyover, Gandhi Road, Panicker Road, Koya Road, West Hill Chungam, Butt Road Junction, and Vengali. Camera surveillance is active at Kozhikode Beach, Beypore Pulimutt, and Mananchira.',
+        action: 'Expect heavy evening congestion near the beach and Mananchira; avoid driving directly into beach approach lanes.',
+        date: 'Updated Dec 30, 2026'
+      },
+      {
+        id: 'ghat-congestion-kuttiady',
+        category: 'roads',
+        severity: 'medium',
+        badge: '🟠 Heavy Holiday Jams',
+        title: 'Severe Holiday Rush on Thamarassery & Kuttiady Ghat Roads',
+        summary: 'Christmas–New Year tourist traffic has caused long queues from Adivaram/Engappuzha to Lakkidi, plus 1.5 km jams in Kalpetta and Sulthan Bathery. The alternate Kuttiady Churam also faces hours-long jams between the 1st bend and Chungakkutti due to hill-highway widening and bridge works.',
+        action: 'Leave Kozhikode by 6:00–6:30 AM and check live Google Maps traffic before choosing Thamarassery vs. Kuttiady ghat.',
+        date: 'Reported Dec 24–27, 2026'
+      },
+      {
+        id: 'meenmutty-closed',
+        category: 'spots',
+        severity: 'high',
+        badge: '🔴 Closed Spot Warning',
+        title: 'Meenmutty Falls (Meppadi / Vaduvanchal) Closed — Visit Banasura Meenmutty',
+        summary: 'There are two waterfalls named Meenmutty in Wayanad. The Vaduvanchal / Meppadi Meenmutty waterfall remains closed under a long-standing forest ban. Only Banasura Meenmutty (near Padinjarathara & Banasura Sagar Dam) is open (10:00 AM – 5:00 PM); swimming/entering water is restricted.',
+        action: 'Use the map pin on this site (Banasura Meenmutty near Padinjarathara) so you do not drive to the closed Meppadi trailhead.',
+        date: 'Verified Dec 2026'
+      },
+      {
+        id: 'closed-spots-wayanad',
+        category: 'spots',
+        severity: 'high',
+        badge: '🔴 Closed / Restricted',
+        title: 'Neelimala Viewpoint Closed & Chembra Peak Summit Restricted',
+        summary: 'Neelimala Viewpoint remains temporarily closed. At Chembra Peak, the summit is closed and only Forest Department guided treks up to the heart-shaped lake operate with a strict daily cap (~75 trekkers/day).',
+        action: 'Skip Neelimala and plan Lakkidi or Kurumbalakotta for open panoramic mountain views instead.',
+        date: 'Verified Dec 2026'
+      },
+      {
+        id: 'capped-spots-bandipur',
+        category: 'spots',
+        severity: 'caution',
+        badge: '🟡 Daily Caps & Night Closure',
+        title: 'Strict Visitor Caps at Kuruva Island & Soochipara + Bandipur Night Ban',
+        summary: 'Kuruva Island enforces a strict daily cap (~488 visitors/day across Pakkam & Palvelicham gates; closed Mondays) and Soochipara Waterfalls is capped (~500/day)—holiday quotas often fill by late morning. Also note: NH 766 through Bandipur Tiger Reserve (towards Mysuru) closes strictly 9:00 PM – 6:00 AM.',
+        action: 'Reach Kuruva Island or Soochipara early in the morning if including them; Muthanga safaris run 7–10 AM & 3–5 PM only.',
+        date: 'Verified Dec 2026'
+      }
+    ];
+
+    function renderAlerts() {
+      const grid = document.getElementById('alerts-grid');
+      if (!grid) return;
+      const items = ROAD_ALERTS.filter((a) => state.alertFilter === 'all' || a.category === state.alertFilter);
+      grid.innerHTML = items.map((a) => {
+        let borderCls = 'border-amber-200 bg-amber-50/40';
+        let badgeCls = 'bg-amber-100 text-amber-900 border-amber-200';
+        if (a.severity === 'high') {
+          borderCls = 'border-rose-200 bg-rose-50/50';
+          badgeCls = 'bg-rose-100 text-rose-800 border-rose-200';
+        } else if (a.severity === 'medium') {
+          borderCls = 'border-orange-200 bg-orange-50/50';
+          badgeCls = 'bg-orange-100 text-orange-900 border-orange-200';
+        }
+        return `
+          <div class="rounded-2xl border ${borderCls} p-4 sm:p-5 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeCls}">${a.badge}</span>
+                <span class="text-[11px] font-medium text-slate-500">${a.date}</span>
+              </div>
+              <h3 class="mt-2.5 text-sm sm:text-base font-bold text-slate-900 leading-snug">${a.title}</h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">${a.summary}</p>
+            </div>
+            <div class="pt-2.5 border-t border-slate-200/70 text-xs font-semibold text-slate-800 flex items-start gap-1.5">
+              <i data-lucide="shield-alert" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"></i>
+              <span>${a.action}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updateAlertFilterButtons() {
+      document.querySelectorAll('.alert-filter-btn').forEach((btn) => {
+        const key = btn.getAttribute('data-alert-filter');
+        const active = key === state.alertFilter;
+        btn.className = active
+          ? 'alert-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-rose-800 shadow-sm transition-colors'
+          : 'alert-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/15 text-white hover:bg-white/25 transition-colors';
+      });
+    }
+
     function updateVisitedCounters() {
       const count = state.visited.size;
       document.getElementById('visited-counter').textContent = `${count} / ${ATTRACTIONS.length} visited`;
@@ -1239,7 +2028,8 @@
       document.getElementById('modal-area').textContent = item.area;
       document.getElementById('modal-emoji').textContent = item.emoji;
       document.getElementById('modal-desc').textContent = item.subtitle;
-      document.getElementById('modal-coords').textContent = `GPS: ${item.lat.toFixed(4)}° N, ${item.lng.toFixed(4)}° E`;
+      document.getElementById('modal-speciality').textContent = item.speciality;
+      const mEta = getSpotEtaMinutes(item.id); document.getElementById('modal-coords').textContent = `${mEta !== null ? '🕒 Est. Reach: ~' + formatClockTime(mEta) + ' • ' : ''}GPS: ${item.lat.toFixed(4)}° N, ${item.lng.toFixed(4)}° E`;
       document.getElementById('modal-gmaps-link').href = gmapsUrl(item.lat, item.lng);
 
       modal.classList.remove('hidden');
@@ -1251,23 +2041,689 @@
       document.getElementById('detail-modal').classList.add('hidden');
     }
 
+    // --- Trip Photo Upload & Gallery ---
+    const PHOTO_STORAGE_KEY = 'wayanad_trip_photos_v1';
+    let userPhotos = [];
+
+    function loadUserPhotos() {
+      try {
+        const raw = localStorage.getItem(PHOTO_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) userPhotos = parsed;
+        }
+      } catch (e) {
+        userPhotos = [];
+      }
+    }
+
+    function saveUserPhotos() {
+      try {
+        localStorage.setItem(PHOTO_STORAGE_KEY, JSON.stringify(userPhotos));
+      } catch (e) {
+        showToast('Storage nearly full — older photos may not persist after reload');
+      }
+    }
+
+    function escapePhotoText(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function populateSpotDropdown() {
+      const select = document.getElementById('photo-spot-select');
+      if (!select) return;
+      ATTRACTIONS.forEach((a) => {
+        const opt = document.createElement('option');
+        opt.value = a.name;
+        opt.textContent = `${a.emoji} ${a.name} (${a.partLabel})`;
+        select.appendChild(opt);
+      });
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Read failed'));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Image load failed'));
+          img.onload = () => {
+            const maxDim = 960;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoFiles(fileList) {
+      const files = Array.from(fileList || []).filter((f) => f.type && f.type.startsWith('image/'));
+      if (files.length === 0) {
+        showToast('Please select valid image files (JPG, PNG, WebP)');
+        return;
+      }
+      const spot = document.getElementById('photo-spot-select').value || 'General Trip';
+      const captionInput = document.getElementById('photo-caption-input');
+      const caption = captionInput.value.trim();
+
+      let added = 0;
+      for (const file of files) {
+        try {
+          const dataUrl = await compressImageFile(file);
+          userPhotos.unshift({
+            id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            spot,
+            caption: caption || file.name.replace(/\.[^.]+$/, ''),
+            dataUrl,
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          });
+          added++;
+        } catch (err) {
+          // skip unreadable file
+        }
+      }
+      if (added > 0) {
+        captionInput.value = '';
+        saveUserPhotos();
+        renderUserPhotos();
+        showToast(`Uploaded ${added} photo${added > 1 ? 's' : ''} to your trip album!`);
+      }
+    }
+
+    function openPhotoLightbox(photoId) {
+      const photo = userPhotos.find((p) => p.id === photoId);
+      if (!photo) return;
+      document.getElementById('lightbox-img').src = photo.dataUrl;
+      document.getElementById('lightbox-spot').textContent = photo.spot;
+      document.getElementById('lightbox-caption').textContent = photo.caption || '';
+      document.getElementById('lightbox-download').href = photo.dataUrl;
+      document.getElementById('photo-lightbox').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderUserPhotos() {
+      const grid = document.getElementById('user-photos-grid');
+      const empty = document.getElementById('user-photos-empty');
+      const badge = document.getElementById('photo-count-badge');
+      const clearBtn = document.getElementById('clear-photos-btn');
+      if (!grid) return;
+
+      badge.textContent = String(userPhotos.length);
+
+      if (userPhotos.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        clearBtn.classList.add('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      clearBtn.classList.remove('hidden');
+
+      grid.innerHTML = userPhotos.map((p) => `
+        <div class="group relative rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col">
+          <div class="relative aspect-square bg-slate-100 overflow-hidden cursor-pointer" data-open-lightbox="${p.id}">
+            <img src="${p.dataUrl}" alt="${escapePhotoText(p.caption || p.spot)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-slate-950/75 text-white text-[10px] font-bold backdrop-blur-sm max-w-[78%] truncate">${escapePhotoText(p.spot)}</span>
+            <button
+              type="button"
+              data-delete-photo="${p.id}"
+              aria-label="Delete photo"
+              class="absolute top-2 right-2 w-7 h-7 rounded-full bg-rose-600/90 hover:bg-rose-700 text-white flex items-center justify-center shadow-sm transition-colors"
+            >
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div class="p-2.5 flex items-center justify-between gap-2">
+            <p class="text-xs font-medium text-slate-700 truncate">${escapePhotoText(p.caption || p.spot)}</p>
+            <span class="text-[10px] text-slate-400 shrink-0">${escapePhotoText(p.time || '')}</span>
+          </div>
+        </div>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // --- Built-in AI Travel Assistant ---
+    function appendChatMessage(sender, htmlContent) {
+      const box = document.getElementById('ai-chat-messages');
+      if (!box) return;
+      const wrap = document.createElement('div');
+      wrap.className = sender === 'user' ? 'flex justify-end' : 'flex justify-start';
+      const bubble = document.createElement('div');
+      bubble.className = sender === 'user'
+        ? 'max-w-[85%] rounded-2xl rounded-br-sm bg-emerald-700 text-white px-3.5 py-2.5 shadow-sm leading-relaxed'
+        : 'max-w-[92%] rounded-2xl rounded-bl-sm bg-white border border-slate-200 text-slate-700 px-3.5 py-2.5 shadow-sm leading-relaxed space-y-1.5';
+      bubble.innerHTML = htmlContent;
+      wrap.appendChild(bubble);
+      box.appendChild(wrap);
+      box.scrollTop = box.scrollHeight;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function generateAiReply(rawQuery) {
+      const q = rawQuery.trim().toLowerCase();
+
+      const matchedSpots = ATTRACTIONS.filter((a) => {
+        const nameLow = a.name.toLowerCase();
+        const words = nameLow.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter((w) => w.length >= 4 && !['lake', 'park', 'road', 'beach', 'point', 'viewpoint', 'waterfalls', 'island', 'street', 'square', 'museum', 'wildlife', 'sanctuary', 'adventure'].includes(w));
+        if (q.includes(nameLow)) return true;
+        return words.some((w) => q.includes(w));
+      });
+
+      if (matchedSpots.length > 0 && !q.includes('all spots') && !q.includes('closed') && !q.includes('traffic') && !q.includes('alert')) {
+        const spot = matchedSpots[0];
+        const extraNote = spot.id === 'meenmutty-waterfalls'
+          ? '<p class="text-[11px] text-rose-700 font-semibold">⚠️ Note: Visit Banasura Meenmutty (Padinjarathara). The Meppadi/Vaduvanchal Meenmutty falls remain closed.</p>'
+          : spot.id === 'kuruva-island'
+            ? '<p class="text-[11px] text-amber-800 font-semibold">⚠️ Daily cap ~488 visitors/day (open Oct–May, closed Mondays). Arrive early!</p>'
+            : spot.id === 'soochipara-waterfalls'
+              ? '<p class="text-[11px] text-amber-800 font-semibold">⚠️ Forest-managed daily cap (~500/day). Go early on holidays.</p>'
+              : spot.id === 'kozhikode-beach'
+                ? '<p class="text-[11px] text-rose-700 font-semibold">🚨 Dec 31 Police Rule: No vehicles allowed into Kozhikode Beach after 5:00 PM; disperse by 1:00 AM.</p>'
+                : '';
+        return `
+          <div class="font-bold text-slate-900">${spot.emoji} ${escapePhotoText(spot.name)}</div>
+          <p class="text-xs text-slate-600"><strong>Area:</strong> ${escapePhotoText(spot.area)} (${escapePhotoText(spot.partLabel)})</p>
+          <p class="text-xs text-slate-700"><strong>★ Speciality:</strong> ${escapePhotoText(spot.speciality)}</p>
+          ${extraNote}
+          <div class="pt-1 flex flex-wrap gap-1.5">
+            <button type="button" data-focus-map="${spot.id}" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[11px] font-bold">📍 Show on Map</button>
+            <a href="${gmapsUrl(spot.lat, spot.lng)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">🧭 Google Maps</a>
+          </div>
+        `;
+      }
+
+      if (/(closed|close|ban|cap|limit|open|status|chembra|neelimala|meenmutty)/.test(q)) {
+        return `
+          <div class="font-bold text-rose-800">🚫 Closed &amp; Capped Wayanad Spots (Dec 31)</div>
+          <ul class="list-disc pl-4 space-y-1 text-xs">
+            <li><strong>Meenmutty (Meppadi/Vaduvanchal):</strong> Closed. Visit <strong>Banasura Meenmutty</strong> near Padinjarathara instead (10 AM–5 PM; no swimming).</li>
+            <li><strong>Neelimala Viewpoint:</strong> Temporarily closed.</li>
+            <li><strong>Chembra Peak:</strong> Summit closed; guided lake trek only (~75/day cap).</li>
+            <li><strong>Daily Caps:</strong> <strong>Kuruva Island</strong> (~488/day, closed Mondays) and <strong>Soochipara</strong> (~500/day) fill fast on holidays.</li>
+          </ul>
+        `;
+      }
+
+      if (/(traffic|road|churam|ghat|jam|route|kuttiady|bandipur|park|police|crane|alert|news)/.test(q)) {
+        return `
+          <div class="font-bold text-rose-800">🚨 Dec 31 Road &amp; Traffic Alerts</div>
+          <ul class="list-disc pl-4 space-y-1 text-xs">
+            <li><strong>Thamarassery Churam (NH 766):</strong> No roadside parking, gatherings, or celebrations today until midnight; ghat shops close at <strong>8:00 PM</strong>; heavy trucks banned 6 AM–10 PM.</li>
+            <li><strong>Kuttiady Churam:</strong> Hours-long jams between 1st bend &amp; Chungakkutti due to road-widening &amp; bridge works.</li>
+            <li><strong>Kozhikode Beach:</strong> <strong>No vehicles after 5:00 PM</strong>; parking banned Sea Queen Jn to Gandhi Rd Jn (crane towing + fine); disperse by <strong>1:00 AM</strong>.</li>
+            <li><strong>Bandipur NH 766 (Mysuru side):</strong> Night ban 9 PM–6 AM.</li>
+          </ul>
+          <a href="#alerts-section" class="inline-block mt-1 text-[11px] font-bold text-rose-700 underline">View all 7 live alerts →</a>
+        `;
+      }
+
+      if (/(nye|new year|event|party|concert|vineeth|lulu|hola|dj|night|tonight|mananchira|celebrat|2027)/.test(q)) {
+        const list = NYE_EVENTS.slice(0, 4).map((e) => `<li><strong>${escapePhotoText(e.title)}</strong> (${escapePhotoText(e.time)}) — ${escapePhotoText(e.venue)} • ${escapePhotoText(e.price)}</li>`).join('');
+        return `
+          <div class="font-bold text-indigo-800">🎉 Kozhikode NYE 2027 Highlights</div>
+          <ul class="list-disc pl-4 space-y-1 text-xs">${list}</ul>
+          <p class="text-[11px] text-rose-700 font-semibold">🚨 Remember: Kozhikode Beach closes to vehicles at 5:00 PM &amp; police require dispersal by 1:00 AM.</p>
+          <a href="#nye-section" class="inline-block mt-1 text-[11px] font-bold text-indigo-700 underline">Jump to all NYE events →</a>
+        `;
+      }
+
+      if (/(plan|schedule|itinerary|morning|afternoon|evening|return|start|time|one day|1-day|1 day)/.test(q)) {
+        return `
+          <div class="font-bold text-emerald-800">🗓️ Best 1-Day Dec 31 Return Plan</div>
+          <ul class="list-disc pl-4 space-y-1 text-xs">
+            <li><strong>6:00 AM (Morning):</strong> Leave Kozhikode early via NH 766 → Thamarassery Churam → Lakkidi → Chain Tree → Pookode Lake → Honey Museum.</li>
+            <li><strong>12:30 PM (Afternoon):</strong> Lunch near Vythiri/Padinjarathara → Banasura Sagar Dam (and Karlad Lake or Karapuzha Dam if time permits).</li>
+            <li><strong>4:00–4:30 PM (Return):</strong> Start descending Thamarassery Churam before dark to beat evening ghat jams &amp; 8 PM shop closures.</li>
+            <li><strong>7:00 PM–Midnight (Kozhikode):</strong> Park at designated zones → Mananchira Lights, SM Street Halwa, Kozhikode Beach walk, or NYE concerts.</li>
+          </ul>
+        `;
+      }
+
+      if (/(special|famous|best|must|recommend|food|halwa|snack|eat)/.test(q)) {
+        return `
+          <div class="font-bold text-emerald-800">⭐ Top Specialities on This Trip</div>
+          <ul class="list-disc pl-4 space-y-1 text-xs">
+            <li><strong>Pookode Lake:</strong> Naturally shaped like India's map at 770 m elevation.</li>
+            <li><strong>Banasura Sagar Dam:</strong> India's largest earthen dam &amp; first floating solar plant.</li>
+            <li><strong>900 Kandi:</strong> South India's first glass skywalk (~100 ft high) via 4x4 jeep.</li>
+            <li><strong>Kuruva Island:</strong> 950-acre Kabini river delta reached only by bamboo raft.</li>
+            <li><strong>Kozhikode Night:</strong> Colourful Halwa at SM Street, Kallummakaya at Kozhikode Beach, &amp; Beypore's Uru wooden boatyards.</li>
+          </ul>
+        `;
+      }
+
+      return `
+        <div class="font-bold text-slate-900">🌿 I can help with your Wayanad–Kozhikode trip!</div>
+        <p class="text-xs text-slate-600">Try asking about any spot (e.g. <em>"Banasura Sagar"</em>, <em>"900 Kandi"</em>, <em>"Kuruva Island"</em>, <em>"Karapuzha Dam"</em>), <strong>Dec 31 road &amp; traffic alerts</strong>, <strong>closed spots</strong>, or <strong>Kozhikode NYE events</strong>.</p>
+      `;
+    }
+
+    function handleAiQuestion(text) {
+      const cleaned = text.trim();
+      if (!cleaned) return;
+      appendChatMessage('user', escapePhotoText(cleaned));
+      const reply = generateAiReply(cleaned);
+      setTimeout(() => {
+        appendChatMessage('bot', reply);
+      }, 150);
+    }
+
     // --- Event Listeners ---
     document.addEventListener('DOMContentLoaded', () => {
+      // Smart Slow-Network Buffering Animation Controller
+      const introEl = document.getElementById('site-intro');
+      const skipIntroBtn = document.getElementById('skip-intro-btn');
+      const introStatusEl = document.getElementById('intro-status-text');
+      let pageFullyLoaded = document.readyState === 'complete';
+      let introShownAt = 0;
+      let userSkipped = false;
+
+      function isSlowNetwork() {
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        if (!conn) return false;
+        if (conn.saveData) return true;
+        return ['slow-2g', '2g', '3g'].includes(conn.effectiveType);
+      }
+
+      function showBufferingIntro(message) {
+        if (userSkipped || !introEl) return;
+        if (introStatusEl && message) introStatusEl.textContent = message;
+        introEl.classList.remove('hidden', 'intro-exit');
+        if (!introShownAt) introShownAt = Date.now();
+      }
+
+      function hideBufferingIntro() {
+        if (!introEl || introEl.classList.contains('hidden')) return;
+        introEl.classList.add('intro-exit');
+        document.body.classList.add('hero-revealed');
+        setTimeout(() => {
+          introEl.classList.add('hidden');
+          introEl.classList.remove('intro-exit');
+        }, 700);
+      }
+
+      if (skipIntroBtn) {
+        skipIntroBtn.addEventListener('click', () => {
+          userSkipped = true;
+          hideBufferingIntro();
+        });
+      }
+
+      // Show only if connection is slow OR loading takes longer than 450ms
+      if (!pageFullyLoaded) {
+        if (isSlowNetwork() || !navigator.onLine) {
+          showBufferingIntro(!navigator.onLine
+            ? 'Offline on the ghat road • Waiting for network…'
+            : 'Slow network detected • Buffering map & trip photos…');
+        } else {
+          setTimeout(() => {
+            if (!pageFullyLoaded && !userSkipped) {
+              showBufferingIntro('Loading slowly • Buffering map & trip photos…');
+            }
+          }, 450);
+        }
+
+        // Safety fallback so a stalled image never locks the screen
+        setTimeout(() => {
+          if (!introEl.classList.contains('hidden') && navigator.onLine) {
+            hideBufferingIntro();
+          }
+        }, 8000);
+      }
+
+      window.addEventListener('load', () => {
+        pageFullyLoaded = true;
+        if (introEl && !introEl.classList.contains('hidden')) {
+          const elapsed = Date.now() - introShownAt;
+          const remaining = Math.max(0, 900 - elapsed);
+          setTimeout(hideBufferingIntro, remaining);
+        }
+      });
+
+      // Also show buffering screen if connection drops mid-trip & auto-hide when back online
+      window.addEventListener('offline', () => {
+        userSkipped = false;
+        showBufferingIntro('Connection lost • Buffering until network returns…');
+      });
+      window.addEventListener('online', () => {
+        hideBufferingIntro();
+        showToast('Back online!');
+      });
+
       document.querySelectorAll('.hero-bg-img').forEach(attachImageFallback);
       attachImageFallback(document.getElementById('modal-img'));
 
+      // Load saved travel start time & live spot check-in anchor
+      try {
+        const savedStart = localStorage.getItem('wayanad_start_time');
+        if (savedStart && /^\d{2}:\d{2}$/.test(savedStart)) state.startTime = savedStart;
+        const savedBuf = localStorage.getItem('wayanad_ghat_buffer');
+        if (savedBuf === '1') state.ghatBuffer = true;
+        const savedAnchorSpot = localStorage.getItem('wayanad_anchor_spot');
+        const savedAnchorMins = localStorage.getItem('wayanad_anchor_mins');
+        if (savedAnchorSpot && savedAnchorMins !== null && !Number.isNaN(Number(savedAnchorMins))) {
+          state.anchorSpotId = savedAnchorSpot;
+          state.anchorTimeMinutes = Number(savedAnchorMins);
+        }
+      } catch (e) {}
+
+      const startTimeInput = document.getElementById('trip-start-time');
+      const applyStartBtn = document.getElementById('apply-start-time-btn');
+      const startNowBtn = document.getElementById('start-now-btn');
+      const clearStartBtn = document.getElementById('clear-start-time-btn');
+      const ghatBufferBtn = document.getElementById('ghat-buffer-toggle');
+      const startTimeStatus = document.getElementById('start-time-status');
+      const planStartSummary = document.getElementById('plan-start-summary');
+
+      function updateStartTimeUI() {
+        if (startTimeInput) startTimeInput.value = state.startTime;
+        const hasAnchor = Boolean(state.anchorSpotId && state.anchorTimeMinutes !== null);
+        const hasStart = Boolean(state.startTime);
+        if (clearStartBtn) clearStartBtn.classList.toggle('hidden', !(hasAnchor || hasStart));
+        let statusMsg = 'Add your start time or tap "We started now" on any spot to auto-calculate remaining times.';
+        if (hasAnchor) {
+          statusMsg = `📍 Started from ${getSpotLabelById(state.anchorSpotId)} at ${formatClockTime(state.anchorTimeMinutes)}${state.ghatBuffer ? ' (+30m rush)' : ''} — remaining spot times updated automatically.`;
+        } else if (hasStart) {
+          statusMsg = `Start: ${formatClockTime(parseStartMinutes(state.startTime))}${state.ghatBuffer ? ' (+30m ghat rush)' : ''} — all spot reaching times updated automatically.`;
+        }
+        if (startTimeStatus) startTimeStatus.textContent = statusMsg;
+        if (planStartSummary) planStartSummary.textContent = statusMsg;
+        if (ghatBufferBtn) {
+          ghatBufferBtn.setAttribute('aria-pressed', String(state.ghatBuffer));
+          ghatBufferBtn.className = state.ghatBuffer
+            ? 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-500 text-slate-950 border border-amber-300 text-[11px] font-extrabold shadow-sm transition-colors'
+            : 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-amber-200/60 text-[11px] font-bold text-amber-100 transition-colors';
+        }
+      }
+
+      function persistTimingState() {
+        try {
+          if (state.startTime) localStorage.setItem('wayanad_start_time', state.startTime);
+          else localStorage.removeItem('wayanad_start_time');
+          if (state.anchorSpotId && state.anchorTimeMinutes !== null) {
+            localStorage.setItem('wayanad_anchor_spot', state.anchorSpotId);
+            localStorage.setItem('wayanad_anchor_mins', String(state.anchorTimeMinutes));
+          } else {
+            localStorage.removeItem('wayanad_anchor_spot');
+            localStorage.removeItem('wayanad_anchor_mins');
+          }
+          localStorage.setItem('wayanad_ghat_buffer', state.ghatBuffer ? '1' : '0');
+        } catch (e) {}
+      }
+
+      function applyStartTimeChange(showNote, clearAnchor = true) {
+        if (clearAnchor) {
+          state.anchorSpotId = '';
+          state.anchorTimeMinutes = null;
+        }
+        persistTimingState();
+        updateStartTimeUI();
+        renderItinerary();
+        renderAttractions();
+        if (showNote) {
+          if (state.anchorSpotId && state.anchorTimeMinutes !== null) {
+            showToast(`Updated traffic buffer for live check-in at ${getSpotLabelById(state.anchorSpotId)}`);
+          } else {
+            showToast(state.startTime
+              ? `All spot reaching times updated for ${formatClockTime(parseStartMinutes(state.startTime))} start!`
+              : 'Timing cleared');
+          }
+        }
+      }
+
+      function setHereNowAnchor(spotId, minsBefore = 0) {
+        const now = new Date();
+        const targetMins = ((now.getHours() * 60 + now.getMinutes() - minsBefore) % 1440 + 1440) % 1440;
+        state.anchorSpotId = spotId;
+        state.anchorTimeMinutes = targetMins;
+        persistTimingState();
+        updateStartTimeUI();
+        renderItinerary();
+        renderAttractions();
+        const suffix = minsBefore > 0 ? ` (${minsBefore}m before)` : '';
+        showToast(`📍 Started from ${getSpotLabelById(spotId)} at ${formatClockTime(targetMins)}${suffix} — remaining spots updated!`);
+      }
+
+      function setStartedBefore(minsBefore, spotId) {
+        if (spotId || (state.anchorSpotId && state.anchorTimeMinutes !== null)) {
+          setHereNowAnchor(spotId || state.anchorSpotId, minsBefore);
+          return;
+        }
+        const now = new Date();
+        const targetMins = ((now.getHours() * 60 + now.getMinutes() - minsBefore) % 1440 + 1440) % 1440;
+        const hh = String(Math.floor(targetMins / 60)).padStart(2, '0');
+        const mm = String(targetMins % 60).padStart(2, '0');
+        state.startTime = `${hh}:${mm}`;
+        applyStartTimeChange(true, true);
+      }
+
+      document.addEventListener('click', (e) => {
+        const hereBtn = e.target.closest('[data-here-now]');
+        if (hereBtn) {
+          e.stopPropagation();
+          setHereNowAnchor(hereBtn.dataset.hereNow, 0);
+          return;
+        }
+        const beforeBtn = e.target.closest('[data-started-before]');
+        if (beforeBtn) {
+          e.stopPropagation();
+          const mins = Number(beforeBtn.dataset.startedBefore || 0);
+          const spotId = beforeBtn.dataset.spotId || '';
+          setStartedBefore(mins, spotId);
+        }
+      });
+
+      if (startTimeInput) {
+        startTimeInput.addEventListener('input', (e) => {
+          state.startTime = e.target.value || '';
+          applyStartTimeChange(false);
+        });
+        startTimeInput.addEventListener('change', (e) => {
+          state.startTime = e.target.value || '';
+          applyStartTimeChange(true);
+        });
+      }
+      if (applyStartBtn) {
+        applyStartBtn.addEventListener('click', () => {
+          if (!startTimeInput || !startTimeInput.value) {
+            showToast('Pick a time first or tap Start Now');
+            if (startTimeInput) startTimeInput.focus();
+            return;
+          }
+          state.startTime = startTimeInput.value;
+          applyStartTimeChange(true);
+        });
+      }
+      if (startNowBtn) {
+        startNowBtn.addEventListener('click', () => {
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          state.startTime = `${hh}:${mm}`;
+          applyStartTimeChange(true);
+        });
+      }
+      if (clearStartBtn) {
+        clearStartBtn.addEventListener('click', () => {
+          state.startTime = '';
+          applyStartTimeChange(true);
+        });
+      }
+      if (ghatBufferBtn) {
+        ghatBufferBtn.addEventListener('click', () => {
+          state.ghatBuffer = !state.ghatBuffer;
+          applyStartTimeChange(true, false);
+        });
+      }
+
+      updateStartTimeUI();
       initMap();
       renderAttractions();
       renderItinerary();
       renderNyeEvents();
+      renderAlerts();
+
+      // Init Photo Upload & Gallery
+      populateSpotDropdown();
+      loadUserPhotos();
+      renderUserPhotos();
+
+      const photoInput = document.getElementById('photo-file-input');
+      const dropzone = document.getElementById('photo-dropzone');
+      const photoDrawer = document.getElementById('photo-drawer');
+      const photoDrawerToggle = document.getElementById('photo-drawer-toggle-btn');
+      const photoDrawerClose = document.getElementById('photo-drawer-close-btn');
+      const clearPhotosBtn = document.getElementById('clear-photos-btn');
+      const photosGrid = document.getElementById('user-photos-grid');
+      const lightbox = document.getElementById('photo-lightbox');
+      const lightboxClose = document.getElementById('lightbox-close-btn');
+
+      function togglePhotoDrawer(forceState) {
+        const willOpen = typeof forceState === 'boolean' ? forceState : photoDrawer.classList.contains('hidden');
+        photoDrawer.classList.toggle('hidden', !willOpen);
+        photoDrawerToggle.setAttribute('aria-expanded', String(willOpen));
+        if (willOpen && window.lucide) lucide.createIcons();
+      }
+
+      photoDrawerToggle.addEventListener('click', () => togglePhotoDrawer());
+      photoDrawerClose.addEventListener('click', () => togglePhotoDrawer(false));
+      document.querySelectorAll('[data-open-photo-drawer]').forEach((el) => {
+        el.addEventListener('click', () => togglePhotoDrawer(true));
+      });
+
+      // Init AI Chat Assistant
+      const chatPanel = document.getElementById('ai-chat-panel');
+      const chatToggleBtn = document.getElementById('ai-chat-toggle-btn');
+      const chatCloseBtn = document.getElementById('ai-chat-close-btn');
+      const chatForm = document.getElementById('ai-chat-form');
+      const chatInput = document.getElementById('ai-chat-input');
+      let chatInitialized = false;
+
+      function toggleChat(forceState) {
+        const willOpen = typeof forceState === 'boolean' ? forceState : chatPanel.classList.contains('hidden');
+        chatPanel.classList.toggle('hidden', !willOpen);
+        chatToggleBtn.setAttribute('aria-expanded', String(willOpen));
+        if (willOpen && !chatInitialized) {
+          chatInitialized = true;
+          appendChatMessage('bot', '<strong>Hi! 👋 I\'m your Wayanad &amp; Kozhikode Trip AI.</strong><p class="text-xs text-slate-600 mt-1">Ask me about any of the 19 spots, specialities, Dec 31 road/traffic curbs, closed places, or tonight\'s Kozhikode NYE events.</p>');
+        }
+        if (willOpen) {
+          setTimeout(() => chatInput.focus(), 100);
+        }
+      }
+
+      chatToggleBtn.addEventListener('click', () => toggleChat());
+      chatCloseBtn.addEventListener('click', () => toggleChat(false));
+      document.querySelectorAll('[data-open-ai-chat]').forEach((el) => {
+        el.addEventListener('click', () => toggleChat(true));
+      });
+
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = chatInput.value;
+        if (!val.trim()) return;
+        chatInput.value = '';
+        handleAiQuestion(val);
+      });
+
+      document.querySelectorAll('.ai-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          handleAiQuestion(chip.getAttribute('data-ai-prompt'));
+        });
+      });
+      dropzone.addEventListener('click', () => photoInput.click());
+      photoInput.addEventListener('change', (e) => {
+        handlePhotoFiles(e.target.files);
+        e.target.value = '';
+      });
+
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('ring-2', 'ring-amber-500', 'bg-amber-100/70');
+      });
+      dropzone.addEventListener('dragleave', () => {
+        dropzone.classList.remove('ring-2', 'ring-amber-500', 'bg-amber-100/70');
+      });
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('ring-2', 'ring-amber-500', 'bg-amber-100/70');
+        handlePhotoFiles(e.dataTransfer.files);
+      });
+
+      let confirmClearArmed = false;
+      clearPhotosBtn.addEventListener('click', () => {
+        if (!confirmClearArmed) {
+          confirmClearArmed = true;
+          clearPhotosBtn.textContent = 'Tap again to confirm';
+          setTimeout(() => {
+            confirmClearArmed = false;
+            clearPhotosBtn.textContent = 'Clear All';
+          }, 3000);
+          return;
+        }
+        confirmClearArmed = false;
+        clearPhotosBtn.textContent = 'Clear All';
+        userPhotos = [];
+        saveUserPhotos();
+        renderUserPhotos();
+        showToast('Trip photo gallery cleared');
+      });
+
+      photosGrid.addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-delete-photo]');
+        if (delBtn) {
+          e.stopPropagation();
+          const pid = delBtn.getAttribute('data-delete-photo');
+          userPhotos = userPhotos.filter((p) => p.id !== pid);
+          saveUserPhotos();
+          renderUserPhotos();
+          showToast('Photo removed');
+          return;
+        }
+        const openEl = e.target.closest('[data-open-lightbox]');
+        if (openEl) {
+          openPhotoLightbox(openEl.getAttribute('data-open-lightbox'));
+        }
+      });
+
+      lightboxClose.addEventListener('click', () => lightbox.classList.add('hidden'));
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) lightbox.classList.add('hidden');
+      });
+
       if (window.lucide) lucide.createIcons();
 
-      const menuBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      document.querySelectorAll('.alert-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.alertFilter = btn.getAttribute('data-alert-filter');
+          updateAlertFilterButtons();
+          renderAlerts();
+        });
       });
+
 
       document.getElementById('card-filters').addEventListener('click', (e) => {
         const btn = e.target.closest('.card-filter-btn');
